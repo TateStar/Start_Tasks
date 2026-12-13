@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StartTasks — Gestión Integral del Hogar</title>
+    <title>DomusHub — Gestión Integral del Hogar</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,9 +118,9 @@
 
     <!-- Cabecera corporativa -->
     <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
             <!-- Identidad y logotipo geométrico -->
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0 shrink-0">
                 <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 flex items-center justify-center shrink-0 shadow-sm">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 10.5L12 3l9 7.5" />
@@ -129,42 +129,42 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <span class="font-semibold tracking-tight text-base sm:text-lg truncate">StartTasks</span>
-                        <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <span class="font-semibold tracking-tight text-sm sm:text-lg truncate">DomusHub</span>
+                        <span id="syncStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
                             <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             <span id="syncStatusText">Local</span>
                         </span>
                     </div>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate">
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden md:block truncate">
                         Dispositivo: <span id="headerDeviceId" class="font-mono">---</span>
                     </p>
                 </div>
             </div>
 
             <!-- Selector rápido de perfil activo y acciones globales -->
-            <div class="flex items-center gap-2">
-                <!-- Indicador rápido de puntos del perfil activo -->
-                <button type="button" id="headerPointsBadge" onclick="openProfilesModal()" title="Puntos acumulados y avatares desbloqueables"
-                    class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/70 hover:scale-[1.02] transition">
-                    <svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
-                    <span id="headerPointsValue">0 pts</span>
+            <div class="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end flex-wrap sm:flex-nowrap">
+                <!-- Indicador rápido de puntos del perfil activo (abre clasificación al pulsar) -->
+                <button type="button" id="headerPointsBadge" onclick="openLeaderboardModal()" title="Ver clasificación y desglose de puntos"
+                    class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/70 hover:scale-[1.02] transition shrink-0">
+                    <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                    <span id="headerPointsValue" class="whitespace-nowrap">0 pts</span>
                 </button>
 
                 <!-- Selector de perfil activo -->
-                <div class="relative">
+                <div class="relative flex-1 sm:flex-initial min-w-0 max-w-[175px] sm:max-w-[210px]">
                     <select id="activeProfileSelector" onchange="setActiveProfile(this.value)" aria-label="Perfil activo en este dispositivo"
-                        class="appearance-none pl-3 pr-8 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400 cursor-pointer max-w-[155px] sm:max-w-[210px] truncate">
+                        class="w-full appearance-none pl-2.5 pr-7 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400 cursor-pointer truncate">
                         <option value="">Sin perfil activo</option>
                     </select>
-                    <svg class="w-4 h-4 text-slate-500 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <svg class="w-3.5 h-3.5 text-slate-500 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
                         <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
 
                 <!-- Botón gestionar perfiles -->
                 <button type="button" onclick="openProfilesModal()" title="Perfiles y vinculación de dispositivos"
-                    class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition shrink-0">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                         <circle cx="9" cy="7" r="4"/>
@@ -175,7 +175,7 @@
 
                 <!-- Botón servidor / Raspberry Pi -->
                 <button type="button" onclick="openServerModal()" title="Servidor Raspberry Pi y Respaldos"
-                    class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition shrink-0">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="2" y="3" width="20" height="7" rx="2"/>
                         <rect x="2" y="14" width="20" height="7" rx="2"/>
@@ -186,7 +186,7 @@
 
                 <!-- Botón tema claro / oscuro -->
                 <button type="button" onclick="toggleTheme()" title="Cambiar apariencia"
-                    class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition shrink-0">
                     <svg id="themeIconSun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="4"/>
                         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -200,19 +200,20 @@
     </header>
 
     <!-- Contenido principal -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6">
 
         <!-- Tarjetas de resumen operativo -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-center justify-between card-hover-lift">
-                <div>
-                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Perfiles / Puntos Líder</p>
-                    <div class="flex items-baseline gap-2 mt-1">
-                        <p id="statProfilesCount" class="text-2xl font-semibold">0</p>
-                        <span id="statTopPointsBadge" class="hidden text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">0 pts</span>
+            <div onclick="openLeaderboardModal()" role="button" tabindex="0" title="Ver clasificación completa de puntos"
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-2 card-hover-lift cursor-pointer">
+                <div class="min-w-0">
+                    <p class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Perfiles · Clasificación</p>
+                    <div class="flex flex-wrap items-baseline gap-1.5 mt-1">
+                        <p id="statProfilesCount" class="text-xl sm:text-2xl font-semibold">0</p>
+                        <span id="statTopPointsBadge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 truncate max-w-full">0 pts</span>
                     </div>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </div>
             </div>
@@ -233,19 +234,19 @@
                     <p id="statInventoryCount" class="text-2xl font-semibold mt-1">0</p>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 </div>
             </div>
 
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-center justify-between card-hover-lift">
-                <div>
-                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Adquisiciones</p>
-                    <div class="flex items-baseline gap-2 mt-1">
-                        <p id="statAcquisitionsPending" class="text-2xl font-semibold">0</p>
-                        <span id="statAcquisitionsUrgent" class="hidden text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">0 muy urgentes</span>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-2 card-hover-lift">
+                <div class="min-w-0">
+                    <p class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Adquisiciones</p>
+                    <div class="flex flex-wrap items-baseline gap-1.5 mt-1">
+                        <p id="statAcquisitionsPending" class="text-xl sm:text-2xl font-semibold">0</p>
+                        <span id="statAcquisitionsUrgent" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">0 muy urgentes</span>
                     </div>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                 </div>
             </div>
@@ -254,46 +255,52 @@
         <!-- Barra de navegación entre módulos -->
         <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-slate-800 pb-3" aria-label="Módulos principales">
             <button type="button" id="tabBtn-tasks" onclick="switchTab('tasks')"
-                class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                class="tab-btn inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                 <span>Tareas del Hogar</span>
             </button>
 
             <button type="button" id="tabBtn-inventory" onclick="switchTab('inventory')"
-                class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                class="tab-btn inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span>Ubicación de Objetos</span>
             </button>
 
             <button type="button" id="tabBtn-acquisitions" onclick="switchTab('acquisitions')"
-                class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                class="tab-btn inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                 <span>Lista de Adquisiciones</span>
+            </button>
+
+            <button type="button" onclick="openLeaderboardModal()"
+                class="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 whitespace-nowrap shrink-0 hover:bg-amber-100/80 transition">
+                <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                <span>Clasificación</span>
             </button>
         </nav>
 
         <!-- MÓDULO 1: TAREAS DEL HOGAR -->
         <section id="panel-tasks" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <select id="filterTaskStatus" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <select id="filterTaskStatus" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 min-w-0">
                         <option value="all">Todas las tareas</option>
                         <option value="pending" selected>Pendientes</option>
                         <option value="completed">Completadas</option>
                     </select>
-                    <select id="filterTaskPriority" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <select id="filterTaskPriority" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 min-w-0">
                         <option value="all">Cualquier prioridad</option>
                         <option value="high">Alta prioridad</option>
                         <option value="medium">Prioridad media</option>
                         <option value="low">Prioridad baja</option>
                     </select>
-                    <select id="filterTaskProfile" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <select id="filterTaskProfile" onchange="renderTasks()" class="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 min-w-0">
                         <option value="all">Todos los perfiles</option>
                     </select>
                 </div>
 
-                <button type="button" onclick="openTaskModal()" class="btn-profile-accent inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium shadow-sm">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <button type="button" onclick="openTaskModal()" class="btn-profile-accent inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium shadow-sm w-full sm:w-auto shrink-0">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     <span>Nueva Tarea</span>
                 </button>
             </div>
@@ -369,31 +376,31 @@
 
             <!-- Barra de responsable de compra en curso y filtros -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <select id="filterAcqStatus" onchange="renderAcquisitions()" class="px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-2 w-full lg:w-auto">
+                    <select id="filterAcqStatus" onchange="renderAcquisitions()" class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 min-w-0">
                         <option value="all">Todos los artículos</option>
                         <option value="pending">Pendientes de compra</option>
                         <option value="very_urgent">Solo Muy urgentes</option>
                         <option value="purchased">Ya adquiridos</option>
                     </select>
-                    <select id="filterAcqStore" onchange="renderAcquisitions()" class="px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <select id="filterAcqStore" onchange="renderAcquisitions()" class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 min-w-0">
                         <option value="all">Todos los comercios</option>
                     </select>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
-                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                        <span class="text-xs text-slate-500 dark:text-slate-400">Quien va a comprar:</span>
-                        <select id="shoppingRunnerSelect" onchange="setShoppingRunner(this.value)" class="text-xs font-semibold bg-transparent focus:outline-none cursor-pointer">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 min-w-0">
+                        <span class="text-xs text-slate-500 dark:text-slate-400 shrink-0">Quien compra:</span>
+                        <select id="shoppingRunnerSelect" onchange="setShoppingRunner(this.value)" class="flex-1 min-w-[120px] text-xs font-semibold bg-transparent focus:outline-none cursor-pointer truncate">
                             <option value="">Perfil activo</option>
                         </select>
-                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">+10 / +20 pts</span>
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 shrink-0">+10 / +20 pts</span>
                     </div>
 
-                    <button type="button" onclick="clearPurchasedAcquisitions()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    <button type="button" onclick="clearPurchasedAcquisitions()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                         <span>Limpiar adquiridos</span>
-                        <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-semibold">Admin</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-semibold">Admin</span>
                     </button>
                 </div>
             </div>
@@ -411,12 +418,12 @@
     <!-- MODAL 1: GESTIÓN DE PERFILES, PUNTOS, AVATARES ESPECIALES Y VINCULACIÓN DE 1-2 DISPOSITIVOS -->
     <div id="profilesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="modal-panel-animate bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <div>
-                    <h2 class="text-base font-semibold">Perfiles, Puntos y Avatares Especiales</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Gana puntos completando tareas o compras para desbloquear avatares exclusivos (máx. 2 dispositivos por perfil).</p>
+            <div class="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <h2 class="text-base font-semibold truncate">Perfiles, Puntos y Avatares</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Cada perfil puede vincularse a un máximo de 2 dispositivos y desbloquear avatares con puntos.</p>
                 </div>
-                <button type="button" onclick="closeModal('profilesModal')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                <button type="button" onclick="closeModal('profilesModal')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 shrink-0">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
@@ -463,7 +470,7 @@
                     <!-- Galería de avatares especiales desbloqueables por puntos -->
                     <div class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-700">
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-medium text-slate-600 dark:text-slate-300">Avatares progresivos y ventajas activas</label>
+                            <label class="text-xs font-medium text-slate-600 dark:text-slate-300">Avatares desbloqueables y ventajas activas</label>
                             <span id="profileFormPointsHint" class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">0 puntos disponibles</span>
                         </div>
                         <div id="avatarPickerGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
@@ -713,17 +720,36 @@
         </div>
     </div>
 
+    <!-- MODAL DE CLASIFICACIÓN E HISTORIAL DE PUNTOS -->
+    <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="modal-panel-animate bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <h2 class="text-base font-semibold truncate">Clasificación y Puntos</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Consulta los puntos actuales, el total histórico ganado y los puntos perdidos de cada perfil.</p>
+                </div>
+                <button type="button" onclick="closeModal('leaderboardModal')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-3">
+                <div id="leaderboardContainer" class="space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Notificación Toast -->
-    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium shadow-xl border border-slate-700 dark:border-slate-300">
+    <div id="toastBanner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 z-50 hidden items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium shadow-xl border border-slate-700 dark:border-slate-300">
         <span id="toastMessage"></span>
     </div>
 
     <script>
-        const STORAGE_KEY = 'starttasks_state_v2';
-        const DEVICE_ID_KEY = 'starttasks_device_id';
-        const ACTIVE_PROFILE_KEY = 'starttasks_active_profile';
-        const SHOPPING_RUNNER_KEY = 'starttasks_shopping_runner';
-        const THEME_KEY = 'starttasks_theme';
+        const STORAGE_KEY = 'domushub_state_v2';
+        const DEVICE_ID_KEY = 'domushub_device_id';
+        const ACTIVE_PROFILE_KEY = 'domushub_active_profile';
+        const SHOPPING_RUNNER_KEY = 'domushub_shopping_runner';
+        const THEME_KEY = 'domushub_theme';
         const MAX_DEVICES_PER_PROFILE = 2;
 
         const TASK_POINTS_BY_PRIORITY = {
@@ -734,7 +760,7 @@
         const ACQUISITION_POINTS_STANDARD = 10;
         const ACQUISITION_POINTS_URGENT = 20;
 
-        // Catálogo ampliado de avatares progresivos con ventajas reales según rango
+        // Catálogo de avatares desbloqueables por puntos con ventajas reales
         const AVATAR_CATALOG = [
             {
                 id: 'initials',
@@ -926,7 +952,6 @@
         }
 
         function isCurrentUserAdmin() {
-            // Si aún no hay ningún administrador definido en el sistema, se permite la configuración inicial
             const hasAnyAdmin = state.profiles.some(p => Boolean(p.isAdmin));
             if (!hasAnyAdmin) return true;
             const active = getActiveProfile();
@@ -944,56 +969,60 @@
             return unlocked[unlocked.length - 1] || AVATAR_CATALOG[0];
         }
 
+        function ensureProfilePointStats(profile) {
+            if (!profile) return;
+            profile.points = Math.max(0, Number(profile.points ?? 0));
+            profile.totalEarnedPoints = Math.max(
+                Number(profile.totalEarnedPoints ?? 0),
+                profile.points
+            );
+            profile.lostPoints = Math.max(0, Number(profile.lostPoints ?? 0));
+        }
+
         function awardProfilePoints(profileId, deltaPoints, reasonLabel = '') {
             if (!profileId || !deltaPoints) return 0;
             const profile = state.profiles.find(p => p.id === profileId);
             if (!profile) return 0;
 
+            ensureProfilePointStats(profile);
             const perkDef = getProfileHighestPerk(profile);
             const multiplier = deltaPoints > 0 ? (perkDef.bonusMultiplier || 1) : 1;
-            const effectiveDelta = deltaPoints > 0 ? Math.round(deltaPoints * multiplier) : deltaPoints;
+            const effectiveDelta = deltaPoints > 0 ? Math.max(1, Math.round(deltaPoints * multiplier)) : deltaPoints;
 
-            const prevPoints = Number(profile.points || 0);
-            const nextPoints = Math.max(0, prevPoints + effectiveDelta);
-            profile.points = nextPoints;
+            const prevPoints = profile.points;
 
-            // Comprobar si desbloquea algún avatar nuevo
             if (effectiveDelta > 0) {
-                const newlyUnlocked = AVATAR_CATALOG.filter(a => !a.adminOnly && a.minPoints > prevPoints && a.minPoints <= nextPoints);
+                profile.points = prevPoints + effectiveDelta;
+                profile.totalEarnedPoints = Number(profile.totalEarnedPoints || 0) + effectiveDelta;
+            } else {
+                const absLoss = Math.abs(effectiveDelta);
+                const actualLoss = Math.min(prevPoints, absLoss);
+                profile.points = Math.max(0, prevPoints - absLoss);
+                profile.lostPoints = Number(profile.lostPoints || 0) + actualLoss;
+            }
+
+            // Si el avatar actual ya no corresponde a los puntos disponibles, volver al mejor desbloqueado
+            const currentAvatarObj = AVATAR_CATALOG.find(a => a.id === profile.avatar);
+            if (currentAvatarObj && !currentAvatarObj.adminOnly && profile.points < currentAvatarObj.minPoints) {
+                const fallbackAvatar = AVATAR_CATALOG.filter(a => !a.adminOnly && profile.points >= a.minPoints).pop();
+                profile.avatar = fallbackAvatar ? fallbackAvatar.id : 'initials';
+            }
+
+            if (effectiveDelta > 0) {
+                const newlyUnlocked = AVATAR_CATALOG.filter(
+                    a => !a.adminOnly && a.minPoints > prevPoints && a.minPoints <= profile.points
+                );
                 if (newlyUnlocked.length > 0) {
                     const lastUnlocked = newlyUnlocked[newlyUnlocked.length - 1];
-                    showToast(`${profile.name}: +${effectiveDelta} pts · ¡Desbloqueado "${lastUnlocked.name}" (${lastUnlocked.perk})!`);
-                    return effectiveDelta;
+                    showToast(`${profile.name}: +${effectiveDelta} pts · ¡Desbloqueado "${lastUnlocked.name}"!`);
+                } else if (reasonLabel) {
+                    showToast(`${profile.name}: +${effectiveDelta} pts (${reasonLabel})`);
                 }
-                if (reasonLabel) {
-                    const bonusTag = multiplier > 1 ? ` · bono x${multiplier.toFixed(2)}` : '';
-                    showToast(`${profile.name}: +${effectiveDelta} pts (${reasonLabel}${bonusTag})`);
-                }
+            } else if (reasonLabel) {
+                showToast(`${profile.name}: ${effectiveDelta} pts (${reasonLabel})`);
             }
+
             return effectiveDelta;
-        }
-
-        function awardProfilePoints(profileId, deltaPoints, reasonLabel = '') {
-            if (!profileId || !deltaPoints) return;
-            const profile = state.profiles.find(p => p.id === profileId);
-            if (!profile) return;
-
-            const prevPoints = Number(profile.points || 0);
-            const nextPoints = Math.max(0, prevPoints + deltaPoints);
-            profile.points = nextPoints;
-
-            // Comprobar si desbloquea algún avatar nuevo
-            if (deltaPoints > 0) {
-                const newlyUnlocked = AVATAR_CATALOG.filter(a => a.minPoints > prevPoints && a.minPoints <= nextPoints);
-                if (newlyUnlocked.length > 0) {
-                    const lastUnlocked = newlyUnlocked[newlyUnlocked.length - 1];
-                    showToast(`${profile.name}: +${deltaPoints} pts · ¡Avatar "${lastUnlocked.name}" desbloqueado!`);
-                    return;
-                }
-                if (reasonLabel) {
-                    showToast(`${profile.name}: +${deltaPoints} pts (${reasonLabel})`);
-                }
-            }
         }
 
         function setShoppingRunner(profileId) {
@@ -1045,6 +1074,152 @@
             renderProfileSelector();
             renderProfilesList();
             showToast('Perfil activo: ' + target.name);
+        }
+
+        function renderProfileSelector() {
+            const selector = document.getElementById('activeProfileSelector');
+            const active = getActiveProfile();
+            const pointsBadge = document.getElementById('headerPointsBadge');
+            const pointsValue = document.getElementById('headerPointsValue');
+
+            if (selector) {
+                const options = [`<option value="">Sin perfil activo</option>`].concat(
+                    state.profiles.map(p => {
+                        ensureProfilePointStats(p);
+                        const devCount = Array.isArray(p.devices) ? p.devices.length : 0;
+                        const isBoundHere = Array.isArray(p.devices) && p.devices.includes(CURRENT_DEVICE_ID);
+                        const fullLabel = !isBoundHere && devCount >= MAX_DEVICES_PER_PROFILE ? ' [2/2 disp.]' : '';
+                        const adminTag = p.isAdmin ? ' [Admin]' : '';
+                        return `<option value="${escapeHTML(p.id)}" ${active && active.id === p.id ? 'selected' : ''}>${escapeHTML(p.name)}${adminTag} (${p.points} pts)${fullLabel}</option>`;
+                    })
+                );
+                selector.innerHTML = options.join('');
+            }
+
+            if (pointsBadge && pointsValue) {
+                if (active) {
+                    ensureProfilePointStats(active);
+                    pointsValue.textContent = `${active.points} pts`;
+                    pointsBadge.classList.remove('hidden');
+                    pointsBadge.classList.add('inline-flex');
+                } else {
+                    pointsBadge.classList.add('hidden');
+                    pointsBadge.classList.remove('inline-flex');
+                }
+            }
+
+            const taskFilter = document.getElementById('filterTaskProfile');
+            if (taskFilter) {
+                const prevFilter = taskFilter.value;
+                taskFilter.innerHTML = [`<option value="all">Todos los perfiles</option>`].concat(
+                    state.profiles.map(p => `<option value="${escapeHTML(p.id)}" ${prevFilter === p.id ? 'selected' : ''}>${escapeHTML(p.name)}</option>`)
+                ).join('');
+            }
+
+            const runnerSelect = document.getElementById('shoppingRunnerSelect');
+            if (runnerSelect) {
+                const savedRunner = localStorage.getItem(SHOPPING_RUNNER_KEY) || '';
+                runnerSelect.innerHTML = [`<option value="">Perfil activo</option>`].concat(
+                    state.profiles.map(p => `<option value="${escapeHTML(p.id)}" ${savedRunner === p.id ? 'selected' : ''}>${escapeHTML(p.name)}</option>`)
+                ).join('');
+            }
+        }
+
+        function renderProfilesList() {
+            const container = document.getElementById('profilesListContainer');
+            if (!container) return;
+
+            if (!state.profiles.length) {
+                container.innerHTML = `<div class="text-center py-6 text-xs text-slate-500 dark:text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">Aún no hay perfiles creados. Usa el formulario superior para añadir el primero.</div>`;
+                return;
+            }
+
+            const canAdmin = isCurrentUserAdmin();
+
+            container.innerHTML = state.profiles.map(p => {
+                ensureProfilePointStats(p);
+                const devices = Array.isArray(p.devices) ? p.devices : [];
+                const isBoundHere = devices.includes(CURRENT_DEVICE_ID);
+                const isFull = !isBoundHere && devices.length >= MAX_DEVICES_PER_PROFILE;
+                const avatarObj = AVATAR_CATALOG.find(a => a.id === p.avatar) || AVATAR_CATALOG[0];
+
+                return `
+                    <div class="p-3.5 rounded-2xl border ${p.isAdmin ? 'border-amber-400/80 dark:border-amber-600/70 bg-amber-50/30 dark:bg-amber-950/20' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'} flex flex-col gap-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                ${getProfileAvatarHTML(p, 'w-11 h-11 text-xs')}
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="text-sm font-semibold truncate">${escapeHTML(p.name)}</span>
+                                        ${p.isAdmin ? `<span class="admin-badge-pill text-[10px] px-2 py-0.5 rounded-full font-semibold">ADMIN</span>` : ''}
+                                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">${p.points} pts</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                        ${p.role ? `${escapeHTML(p.role)} · ` : ''}Avatar: <strong>${escapeHTML(avatarObj.name)}</strong> · Ganados: ${p.totalEarnedPoints} · Perdidos: -${p.lostPoints}
+                                    </p>
+                                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                        <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Dispositivos (${devices.length}/${MAX_DEVICES_PER_PROFILE}):</span>
+                                        ${devices.length
+                                            ? devices.map(d => `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 ${d === CURRENT_DEVICE_ID ? 'text-emerald-700 dark:text-emerald-400 font-semibold' : ''}">${escapeHTML(d)}${d === CURRENT_DEVICE_ID ? ' (este)' : ''}</span>`).join('')
+                                            : `<span class="text-[10px] text-slate-400">Ninguno vinculado</span>`
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="toggleDeviceBinding('${p.id}')" ${isFull ? 'disabled' : ''}
+                                    class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium border transition ${
+                                        isBoundHere
+                                            ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                                            : isFull
+                                                ? 'border-slate-200 dark:border-slate-800 text-slate-400 opacity-50 cursor-not-allowed'
+                                                : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                    }">
+                                    ${isBoundHere ? 'Desvincular aquí' : 'Vincular aquí'}
+                                </button>
+
+                                ${canAdmin ? `
+                                    <button type="button" onclick="adjustProfilePointsAdmin('${p.id}', 25)" title="Bonificar +25 pts"
+                                        class="px-2 py-1.5 rounded-xl text-[11px] font-semibold border border-amber-300/70 bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 hover:bg-amber-100 transition">+25</button>
+                                    <button type="button" onclick="adjustProfilePointsAdmin('${p.id}', -25)" title="Retirar -25 pts"
+                                        class="px-2 py-1.5 rounded-xl text-[11px] font-semibold border border-rose-200 bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 hover:bg-rose-100 transition">-25</button>
+                                    <button type="button" onclick="editProfile('${p.id}')" title="Editar perfil"
+                                        class="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                    </button>
+                                    <button type="button" onclick="deleteProfile('${p.id}')" title="Eliminar perfil"
+                                        class="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-rose-600">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteProfile(id) {
+            if (!isCurrentUserAdmin()) {
+                showToast('Solo un perfil con Rango Administrador puede eliminar perfiles.');
+                return;
+            }
+            const target = state.profiles.find(p => p.id === id);
+            if (!target) return;
+            openConfirmDialog('Eliminar perfil', `¿Deseas eliminar el perfil "${target.name}"?`, () => {
+                state.profiles = state.profiles.filter(p => p.id !== id);
+                if (localStorage.getItem(ACTIVE_PROFILE_KEY) === id) {
+                    localStorage.removeItem(ACTIVE_PROFILE_KEY);
+                }
+                if (localStorage.getItem(SHOPPING_RUNNER_KEY) === id) {
+                    localStorage.removeItem(SHOPPING_RUNNER_KEY);
+                }
+                saveState();
+                refreshUI();
+                renderProfilesList();
+                showToast('Perfil eliminado');
+            });
         }
 
         // Tema claro / oscuro
@@ -1340,6 +1515,7 @@
             if (editId) {
                 const profile = state.profiles.find(p => p.id === editId);
                 if (!profile) return;
+                ensureProfilePointStats(profile);
                 profile.name = name;
                 profile.role = role;
                 profile.color = color;
@@ -1390,6 +1566,8 @@
                     color,
                     isAdmin,
                     points: 0,
+                    totalEarnedPoints: 0,
+                    lostPoints: 0,
                     avatar: initialAvatar,
                     devices
                 });
@@ -1423,420 +1601,91 @@
             }
             const p = state.profiles.find(item => item.id === profileId);
             if (!p) return;
-            p.points = Math.max(0, Number(p.points || 0) + delta);
-            saveState();
-            refreshUI();
-            renderProfilesList();
-            showToast(`${p.name}: ${delta > 0 ? '+' + delta : delta} pts (Ajuste Admin)`);
-        }
-
-        function deleteProfile(id) {
-            if (!isCurrentUserAdmin()) {
-                showToast('Solo un Administrador puede eliminar perfiles.');
-                return;
-            }
-            openConfirmDialog('Eliminar perfil', 'Se eliminará este perfil y se desvincularán sus dispositivos asignados.', () => {
-                state.profiles = state.profiles.filter(p => p.id !== id);
-                if (localStorage.getItem(ACTIVE_PROFILE_KEY) === id) {
-                    localStorage.removeItem(ACTIVE_PROFILE_KEY);
-                }
+            ensureProfilePointStats(p);
+            if (delta > 0) {
+                p.points = Number(p.points || 0) + delta;
+                p.totalEarnedPoints = Number(p.totalEarnedPoints || 0) + delta;
                 saveState();
                 refreshUI();
                 renderProfilesList();
-                showToast('Perfil eliminado');
-            });
+                if (document.getElementById('leaderboardModal')?.classList.contains('flex')) {
+                    renderLeaderboard();
+                }
+                showToast(`${p.name}: +${delta} pts (Ajuste Admin)`);
+            } else {
+                const absLoss = Math.abs(delta);
+                const actualLoss = Math.min(Number(p.points || 0), absLoss);
+                p.points = Math.max(0, Number(p.points || 0) - absLoss);
+                p.lostPoints = Number(p.lostPoints || 0) + actualLoss;
+                saveState();
+                refreshUI();
+                renderProfilesList();
+                if (document.getElementById('leaderboardModal')?.classList.contains('flex')) {
+                    renderLeaderboard();
+                }
+                showToast(`${p.name}: ${delta} pts (Ajuste Admin)`);
+            }
         }
 
-        function renderProfilesList() {
-            const container = document.getElementById('profilesListContainer');
+        function openLeaderboardModal() {
+            renderLeaderboard();
+            openModal('leaderboardModal');
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboardContainer');
             if (!state.profiles.length) {
-                container.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400 text-center py-6 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">Aún no hay perfiles creados. Crea el primer perfil Administrador arriba.</p>`;
+                container.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400 text-center py-6 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">Aún no hay perfiles registrados para mostrar en la clasificación.</p>`;
                 return;
             }
 
-            const sortedProfiles = [...state.profiles].sort((a, b) => Number(b.points || 0) - Number(a.points || 0));
-            const adminPrivileges = isCurrentUserAdmin();
+            const sorted = [...state.profiles].sort((a, b) => {
+                ensureProfilePointStats(a);
+                ensureProfilePointStats(b);
+                if (Number(b.points || 0) !== Number(a.points || 0)) return Number(b.points || 0) - Number(a.points || 0);
+                return Number(b.totalEarnedPoints || 0) - Number(a.totalEarnedPoints || 0);
+            });
 
-            container.innerHTML = sortedProfiles.map((p, index) => {
-                const devices = Array.isArray(p.devices) ? p.devices : [];
-                const isCurrentBound = devices.includes(CURRENT_DEVICE_ID);
+            container.innerHTML = sorted.map((p, idx) => {
+                ensureProfilePointStats(p);
                 const pts = Number(p.points || 0);
-                const avatarDef = AVATAR_CATALOG.find(a => a.id === p.avatar) || AVATAR_CATALOG[0];
-                const perkDef = getProfileHighestPerk(p);
+                const earned = Number(p.totalEarnedPoints || pts);
+                const lost = Number(p.lostPoints || 0);
+                const avatarObj = AVATAR_CATALOG.find(a => a.id === p.avatar) || AVATAR_CATALOG[0];
 
                 return `
-                    <div class="animate-card-in p-3.5 rounded-xl border ${p.isAdmin ? 'border-amber-400/80 dark:border-amber-600/70 bg-gradient-to-r from-amber-50/50 via-white to-amber-50/40 dark:from-amber-950/25 dark:via-slate-900 dark:to-amber-950/20' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="p-4 rounded-2xl border ${p.isAdmin ? 'border-amber-400/80 dark:border-amber-600/70 bg-amber-50/30 dark:bg-amber-950/20' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-sm font-bold font-mono text-slate-400 w-5 text-center">${idx + 1}</span>
                             ${getProfileAvatarHTML(p, 'w-11 h-11 text-xs')}
                             <div class="min-w-0">
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="text-[11px] font-mono text-slate-400">#${index + 1}</span>
                                     <p class="text-sm font-semibold truncate">${escapeHTML(p.name)}</p>
                                     ${p.isAdmin ? `<span class="admin-badge-pill text-[10px] px-2 py-0.5 rounded-full font-semibold">ADMIN</span>` : ''}
-                                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                                        ${pts} pts
-                                    </span>
-                                    <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHTML(avatarDef.name)} · ${escapeHTML(perkDef.perk)}</span>
                                 </div>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Dispositivos: <strong>${devices.length}/${MAX_DEVICES_PER_PROFILE}</strong>
-                                    ${devices.length ? ' · ' + devices.map(d => `<span class="font-mono">${escapeHTML(d)}</span>`).join(', ') : ''}
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                    Avatar: <strong>${escapeHTML(avatarObj.name)}</strong> · ${escapeHTML(avatarObj.perk)}
                                 </p>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-1.5 self-end sm:self-center">
-                            ${adminPrivileges ? `
-                                <button type="button" onclick="adjustProfilePointsAdmin('${p.id}', 25)" title="Bonificar +25 pts (Admin)"
-                                    class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200 dark:bg-amber-950 dark:text-amber-300 transition">+25</button>
-                                <button type="button" onclick="adjustProfilePointsAdmin('${p.id}', -25)" title="Restar -25 pts (Admin)"
-                                    class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition">-25</button>
-                            ` : ''}
-                            <button type="button" onclick="toggleDeviceBinding('${p.id}')"
-                                class="px-3 py-1.5 rounded-lg text-xs font-medium border transition ${isCurrentBound ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
-                                ${isCurrentBound ? 'Vinculado' : 'Vincular aquí'}
-                            </button>
-                            ${adminPrivileges ? `
-                                <button type="button" onclick="editProfile('${p.id}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" title="Editar perfil y avatares">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                                </button>
-                                <button type="button" onclick="deleteProfile('${p.id}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40" title="Eliminar">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                                </button>
-                            ` : ''}
+                        <div class="grid grid-cols-3 gap-2 text-center shrink-0">
+                            <div class="px-2.5 py-1.5 rounded-xl bg-amber-100/80 dark:bg-amber-950/60">
+                                <p class="text-[10px] text-amber-800 dark:text-amber-300 font-medium">Actuales</p>
+                                <p class="text-xs font-bold text-amber-900 dark:text-amber-200">${pts}</p>
+                            </div>
+                            <div class="px-2.5 py-1.5 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/60">
+                                <p class="text-[10px] text-emerald-800 dark:text-emerald-300 font-medium">Total Ganado</p>
+                                <p class="text-xs font-bold text-emerald-900 dark:text-emerald-200">${earned}</p>
+                            </div>
+                            <div class="px-2.5 py-1.5 rounded-xl bg-rose-100/80 dark:bg-rose-950/60">
+                                <p class="text-[10px] text-rose-800 dark:text-rose-300 font-medium">Perdidos</p>
+                                <p class="text-xs font-bold text-rose-900 dark:text-rose-200">-${lost}</p>
+                            </div>
                         </div>
                     </div>
                 `;
             }).join('');
-        }
-
-        function renderProfileSelector() {
-            const sel = document.getElementById('activeProfileSelector');
-            const filterSel = document.getElementById('filterTaskProfile');
-            const runnerSel = document.getElementById('shoppingRunnerSelect');
-            const active = getActiveProfile();
-            const savedRunnerId = localStorage.getItem(SHOPPING_RUNNER_KEY) || '';
-
-            sel.innerHTML = `<option value="">Sin perfil activo</option>` + state.profiles.map(p => {
-                const count = Array.isArray(p.devices) ? p.devices.length : 0;
-                const pts = Number(p.points || 0);
-                return `<option value="${p.id}" ${active && active.id === p.id ? 'selected' : ''}>${escapeHTML(p.name)} · ${pts} pts (${count}/2)</option>`;
-            }).join('');
-
-            const prevFilter = filterSel.value;
-            filterSel.innerHTML = `<option value="all">Todos los perfiles</option>` + state.profiles.map(p =>
-                `<option value="${p.id}" ${prevFilter === p.id ? 'selected' : ''}>${escapeHTML(p.name)}</option>`
-            ).join('');
-
-            if (runnerSel) {
-                runnerSel.innerHTML = `<option value="">${active ? 'Perfil activo (' + escapeHTML(active.name) + ')' : 'Seleccionar perfil...'}</option>` +
-                    state.profiles.map(p => `<option value="${p.id}" ${savedRunnerId === p.id ? 'selected' : ''}>${escapeHTML(p.name)} (${Number(p.points || 0)} pts)</option>`).join('');
-            }
-
-            const headerPointsBadge = document.getElementById('headerPointsBadge');
-            const headerPointsValue = document.getElementById('headerPointsValue');
-            if (active && headerPointsBadge && headerPointsValue) {
-                headerPointsBadge.classList.remove('hidden');
-                headerPointsValue.textContent = `${Number(active.points || 0)} pts`;
-            } else if (headerPointsBadge) {
-                headerPointsBadge.classList.add('hidden');
-            }
-        }
-
-        // Módulo 1: Tareas del Hogar
-        function openTaskModal(editId = null) {
-            const checkboxes = document.getElementById('taskAssigneesCheckboxes');
-            let existing = null;
-            if (editId) existing = state.tasks.find(t => t.id === editId);
-
-            document.getElementById('taskModalTitle').textContent = existing ? 'Editar Tarea' : 'Nueva Tarea';
-            document.getElementById('taskEditId').value = existing ? existing.id : '';
-            document.getElementById('taskTitleInput').value = existing ? existing.title : '';
-            document.getElementById('taskPriorityInput').value = existing ? existing.priority : 'medium';
-            document.getElementById('taskRecurrenceInput').value = existing ? existing.recurrence : 'once';
-            document.getElementById('taskDueDateInput').value = existing ? (existing.dueDate || '') : '';
-            document.getElementById('taskNotesInput').value = existing ? (existing.notes || '') : '';
-
-            if (!state.profiles.length) {
-                checkboxes.innerHTML = `<span class="text-xs text-slate-400">No hay perfiles creados aún.</span>`;
-            } else {
-                const assigned = existing && Array.isArray(existing.assignees) ? existing.assignees : [];
-                checkboxes.innerHTML = state.profiles.map(p => `
-                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs cursor-pointer">
-                        <input type="checkbox" name="taskAssignee" value="${p.id}" ${assigned.includes(p.id) ? 'checked' : ''} class="rounded">
-                        <span>${escapeHTML(p.name)}</span>
-                    </label>
-                `).join('');
-            }
-
-            openModal('taskModal');
-        }
-
-        function saveTask(e) {
-            e.preventDefault();
-            const editId = document.getElementById('taskEditId').value;
-            const title = document.getElementById('taskTitleInput').value.trim();
-            if (!title) return;
-
-            const assignees = Array.from(document.querySelectorAll('input[name="taskAssignee"]:checked')).map(el => el.value);
-            const payload = {
-                title,
-                priority: document.getElementById('taskPriorityInput').value,
-                recurrence: document.getElementById('taskRecurrenceInput').value,
-                dueDate: document.getElementById('taskDueDateInput').value,
-                notes: document.getElementById('taskNotesInput').value.trim(),
-                assignees
-            };
-
-            if (editId) {
-                const task = state.tasks.find(t => t.id === editId);
-                if (task) Object.assign(task, payload);
-            } else {
-                state.tasks.unshift({
-                    id: 'task_' + Date.now(),
-                    completed: false,
-                    createdAt: new Date().toISOString(),
-                    ...payload
-                });
-            }
-
-            saveState();
-            closeModal('taskModal');
-            refreshUI();
-            showToast('Tarea guardada');
-        }
-
-        function toggleTaskComplete(id) {
-            const task = state.tasks.find(t => t.id === id);
-            if (!task) return;
-
-            const ptsValue = TASK_POINTS_BY_PRIORITY[task.priority] || 25;
-            const active = getActiveProfile();
-
-            if (!task.completed) {
-                task.completed = true;
-                task.completedAt = new Date().toISOString();
-                if (active) {
-                    const earned = awardProfilePoints(active.id, ptsValue, 'tarea completada');
-                    task.completedByProfileId = active.id;
-                    task.completedByName = active.name;
-                    task.pointsAwarded = earned;
-                } else {
-                    task.completedByProfileId = null;
-                    task.completedByName = 'Sin perfil activo';
-                    task.pointsAwarded = 0;
-                    showToast('Tarea completada (activa un perfil para sumar puntos)');
-                }
-            } else {
-                // Revertir puntos si se desmarca la tarea
-                if (task.completedByProfileId && task.pointsAwarded) {
-                    awardProfilePoints(task.completedByProfileId, -task.pointsAwarded);
-                }
-                task.completed = false;
-                task.completedAt = null;
-                task.completedByProfileId = null;
-                task.completedByName = null;
-                task.pointsAwarded = 0;
-            }
-
-            saveState();
-            refreshUI();
-        }
-
-        function deleteTask(id) {
-            state.tasks = state.tasks.filter(t => t.id !== id);
-            saveState();
-            refreshUI();
-            showToast('Tarea eliminada');
-        }
-
-        function renderTasks() {
-            const container = document.getElementById('tasksContainer');
-            const statusFilter = document.getElementById('filterTaskStatus').value;
-            const priorityFilter = document.getElementById('filterTaskPriority').value;
-            const profileFilter = document.getElementById('filterTaskProfile').value;
-
-            const filtered = state.tasks.filter(t => {
-                if (statusFilter === 'pending' && t.completed) return false;
-                if (statusFilter === 'completed' && !t.completed) return false;
-                if (priorityFilter !== 'all' && t.priority !== priorityFilter) return false;
-                if (profileFilter !== 'all' && (!Array.isArray(t.assignees) || !t.assignees.includes(profileFilter))) return false;
-                return true;
-            });
-
-            if (!filtered.length) {
-                container.innerHTML = `
-                    <div class="col-span-full bg-white dark:bg-slate-900 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center space-y-2">
-                        <p class="text-sm font-medium text-slate-700 dark:text-slate-200">Sin tareas en esta vista</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Crea una nueva tarea o ajusta los filtros superiores.</p>
-                    </div>`;
-                return;
-            }
-
-            const prioLabels = {
-                high: { text: 'Alta', cls: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' },
-                medium: { text: 'Media', cls: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300' },
-                low: { text: 'Baja', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' }
-            };
-            const recLabels = { once: 'Puntual', daily: 'Diaria', weekly: 'Semanal', monthly: 'Mensual' };
-
-            container.innerHTML = filtered.map(t => {
-                const prio = prioLabels[t.priority] || prioLabels.medium;
-                const ptsReward = TASK_POINTS_BY_PRIORITY[t.priority] || 25;
-                const completerProfile = t.completedByProfileId ? state.profiles.find(item => item.id === t.completedByProfileId) : null;
-                const assigneesHTML = (t.assignees || []).map(pid => {
-                    const p = state.profiles.find(item => item.id === pid);
-                    if (!p) return '';
-                    const bg = normalizeHexColor(p.color);
-                    const fg = getContrastingTextColor(bg);
-                    const bd = isVeryLightColor(bg) ? '#CBD5E1' : bg;
-                    return `<span class="px-2 py-0.5 rounded-lg text-[11px] font-medium" style="background-color:${bg};color:${fg};border:1px solid ${bd};">${escapeHTML(p.name)}</span>`;
-                }).join('');
-
-                return `
-                    <div class="animate-card-in card-hover-lift bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3 ${t.completed ? 'opacity-80' : ''}">
-                        <div class="space-y-2.5">
-                            <div class="flex items-start justify-between gap-2">
-                                <button type="button" onclick="toggleTaskComplete('${t.id}')" class="flex items-start gap-2.5 text-left group">
-                                    <span class="mt-0.5 w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 transition ${t.completed ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 dark:border-slate-600 group-hover:border-slate-500'}">
-                                        ${t.completed ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-                                    </span>
-                                    <span class="text-sm font-medium ${t.completed ? 'line-through text-slate-400' : ''}">${escapeHTML(t.title)}</span>
-                                </button>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">+${ptsReward} pts</span>
-                                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-medium ${prio.cls}">${prio.text}</span>
-                                </div>
-                            </div>
-
-                            ${t.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 pl-7">${escapeHTML(t.notes)}</p>` : ''}
-
-                            <div class="flex flex-wrap items-center gap-1.5 pl-7">
-                                <span class="text-[11px] px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${recLabels[t.recurrence] || 'Puntual'}</span>
-                                ${t.dueDate ? `<span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHTML(t.dueDate)}</span>` : ''}
-                                ${assigneesHTML}
-                            </div>
-
-                            ${t.completed && t.completedByName ? `
-                                <div class="ml-7 mt-1 inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-[11px] text-emerald-800 dark:text-emerald-300">
-                                    ${completerProfile ? getProfileAvatarHTML(completerProfile, 'w-4 h-4 text-[9px]') : ''}
-                                    <span>Realizada por <strong>${escapeHTML(t.completedByName)}</strong>${t.pointsAwarded ? ` (+${t.pointsAwarded} pts)` : ''}</span>
-                                </div>
-                            ` : ''}
-                        </div>
-
-                        <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-                            <button type="button" onclick="openTaskModal('${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" title="Editar">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                            </button>
-                            <button type="button" onclick="deleteTask('${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600" title="Eliminar">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // Módulo 2: Ubicación de Objetos
-        function openInventoryModal(editId = null) {
-            const existing = editId ? state.inventory.find(i => i.id === editId) : null;
-            document.getElementById('inventoryModalTitle').textContent = existing ? 'Editar Ubicación' : 'Registrar Ubicación de Objeto';
-            document.getElementById('invEditId').value = existing ? existing.id : '';
-            document.getElementById('invNameInput').value = existing ? existing.name : '';
-            document.getElementById('invRoomInput').value = existing ? existing.room : '';
-            document.getElementById('invSpotInput').value = existing ? existing.spot : '';
-            document.getElementById('invNotesInput').value = existing ? (existing.notes || '') : '';
-            openModal('inventoryModal');
-        }
-
-        function saveInventoryItem(e) {
-            e.preventDefault();
-            const editId = document.getElementById('invEditId').value;
-            const name = document.getElementById('invNameInput').value.trim();
-            const room = document.getElementById('invRoomInput').value.trim();
-            const spot = document.getElementById('invSpotInput').value.trim();
-            const notes = document.getElementById('invNotesInput').value.trim();
-            if (!name || !room || !spot) return;
-
-            const active = getActiveProfile();
-            if (editId) {
-                const item = state.inventory.find(i => i.id === editId);
-                if (item) Object.assign(item, { name, room, spot, notes, updatedBy: active ? active.name : '' });
-            } else {
-                state.inventory.unshift({
-                    id: 'inv_' + Date.now(),
-                    name,
-                    room,
-                    spot,
-                    notes,
-                    updatedBy: active ? active.name : '',
-                    updatedAt: new Date().toISOString()
-                });
-            }
-
-            saveState();
-            closeModal('inventoryModal');
-            refreshUI();
-            showToast('Ubicación registrada');
-        }
-
-        function deleteInventoryItem(id) {
-            state.inventory = state.inventory.filter(i => i.id !== id);
-            saveState();
-            refreshUI();
-            showToast('Registro eliminado');
-        }
-
-        function renderInventory() {
-            const container = document.getElementById('inventoryContainer');
-            const query = document.getElementById('searchInventoryInput').value.trim().toLowerCase();
-            const roomFilter = document.getElementById('filterInventoryRoom').value;
-
-            const filtered = state.inventory.filter(item => {
-                if (roomFilter !== 'all' && item.room !== roomFilter) return false;
-                if (query) {
-                    const haystack = `${item.name} ${item.room} ${item.spot} ${item.notes || ''}`.toLowerCase();
-                    if (!haystack.includes(query)) return false;
-                }
-                return true;
-            });
-
-            if (!filtered.length) {
-                container.innerHTML = `
-                    <div class="col-span-full bg-white dark:bg-slate-900 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center space-y-2">
-                        <p class="text-sm font-medium text-slate-700 dark:text-slate-200">Sin objetos registrados</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Añade dónde se guarda cualquier objeto, herramienta o documento del hogar.</p>
-                    </div>`;
-                return;
-            }
-
-            container.innerHTML = filtered.map(item => `
-                <div class="animate-card-in card-hover-lift bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
-                    <div class="space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <h3 class="text-sm font-semibold">${escapeHTML(item.name)}</h3>
-                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">${escapeHTML(item.room)}</span>
-                        </div>
-                        <p class="text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            <span>${escapeHTML(item.spot)}</span>
-                        </p>
-                        ${item.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400">${escapeHTML(item.notes)}</p>` : ''}
-                    </div>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-                        <span class="text-[11px] text-slate-400">${item.updatedBy ? 'Por ' + escapeHTML(item.updatedBy) : ''}</span>
-                        <div class="flex items-center gap-1">
-                            <button type="button" onclick="openInventoryModal('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                            </button>
-                            <button type="button" onclick="deleteInventoryItem('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
         }
 
         // Módulo 3: Lista de Adquisiciones (libre + indicador Muy urgente)
@@ -1858,81 +1707,100 @@
                 quantity: qtyInput.value.trim(),
                 store: storeInput.value.trim(),
                 category: catInput.value.trim(),
-                veryUrgent: urgentInput.checked,
+                veryUrgent: Boolean(urgentInput && urgentInput.checked),
                 purchased: false,
                 requestedBy: active ? active.name : '',
+                purchasedByProfileId: null,
+                purchasedByName: null,
+                pointsAwarded: 0,
                 createdAt: new Date().toISOString()
             });
 
             nameInput.value = '';
             qtyInput.value = '';
-            urgentInput.checked = false;
+            storeInput.value = '';
+            catInput.value = '';
+            if (urgentInput) urgentInput.checked = false;
 
             saveState();
             refreshUI();
-            showToast(state.acquisitions[0].veryUrgent ? 'Añadido como Muy urgente' : 'Artículo añadido');
+            showToast('Artículo añadido a la lista');
         }
 
-        function openAcquisitionModal(id) {
-            const item = state.acquisitions.find(a => a.id === id);
-            if (!item) return;
-            document.getElementById('acqEditId').value = item.id;
-            document.getElementById('acqNameInput').value = item.name;
-            document.getElementById('acqQtyInput').value = item.quantity || '';
-            document.getElementById('acqStoreInput').value = item.store || '';
-            document.getElementById('acqCategoryInput').value = item.category || '';
-            document.getElementById('acqVeryUrgentInput').checked = Boolean(item.veryUrgent);
-            openModal('acquisitionModal');
-        }
+        function toggleTaskComplete(id) {
+            const task = state.tasks.find(t => t.id === id);
+            if (!task) return;
 
-        function saveAcquisitionEdit(e) {
-            e.preventDefault();
-            const id = document.getElementById('acqEditId').value;
-            const item = state.acquisitions.find(a => a.id === id);
-            if (!item) return;
+            const ptsValue = TASK_POINTS_BY_PRIORITY[task.priority] || 25;
+            const active = getActiveProfile();
+            const hasMultipleAssignees = Array.isArray(task.assignees) && task.assignees.length > 1;
 
-            item.name = document.getElementById('acqNameInput').value.trim();
-            item.quantity = document.getElementById('acqQtyInput').value.trim();
-            item.store = document.getElementById('acqStoreInput').value.trim();
-            item.category = document.getElementById('acqCategoryInput').value.trim();
-            item.veryUrgent = document.getElementById('acqVeryUrgentInput').checked;
+            if (hasMultipleAssignees) {
+                if (!active) {
+                    showToast('Selecciona un perfil activo para canjear esta tarea compartida.');
+                    return;
+                }
+                if (!task.assignees.includes(active.id)) {
+                    showToast(`Esta tarea está asignada a otros perfiles (${active.name} no está asignado).`);
+                    return;
+                }
 
-            saveState();
-            closeModal('acquisitionModal');
-            refreshUI();
-            showToast('Artículo actualizado');
-        }
+                if (!Array.isArray(task.claimedBy)) task.claimedBy = [];
+                const alreadyClaimed = task.claimedBy.some(c => c.profileId === active.id);
 
-        function toggleAcquisitionPurchased(id) {
-            const item = state.acquisitions.find(a => a.id === id);
-            if (!item) return;
-
-            const shopper = getEffectiveShopperProfile();
-            const ptsReward = item.veryUrgent ? ACQUISITION_POINTS_URGENT : ACQUISITION_POINTS_STANDARD;
-
-            if (!item.purchased) {
-                item.purchased = true;
-                item.purchasedAt = new Date().toISOString();
-                if (shopper) {
-                    const earned = awardProfilePoints(shopper.id, ptsReward, 'compra realizada');
-                    item.purchasedByProfileId = shopper.id;
-                    item.purchasedByName = shopper.name;
-                    item.pointsAwarded = earned;
+                if (!alreadyClaimed) {
+                    const earned = awardProfilePoints(active.id, ptsValue, 'tarea compartida canjeada');
+                    task.claimedBy.push({
+                        profileId: active.id,
+                        name: active.name,
+                        pointsAwarded: earned,
+                        claimedAt: new Date().toISOString()
+                    });
+                    if (task.claimedBy.length >= task.assignees.length) {
+                        task.completed = true;
+                        task.completedAt = new Date().toISOString();
+                        task.completedByName = task.claimedBy.map(c => c.name).join(', ');
+                    }
                 } else {
-                    item.purchasedByProfileId = null;
-                    item.purchasedByName = null;
-                    item.pointsAwarded = 0;
-                    showToast('Artículo adquirido (selecciona un perfil para sumar puntos)');
+                    const claimObj = task.claimedBy.find(c => c.profileId === active.id);
+                    if (claimObj && claimObj.pointsAwarded) {
+                        awardProfilePoints(active.id, -claimObj.pointsAwarded);
+                    }
+                    task.claimedBy = task.claimedBy.filter(c => c.profileId !== active.id);
+                    task.completed = false;
+                    task.completedAt = null;
+                    task.completedByName = null;
+                    showToast(`Canje retirado para ${active.name}`);
+                }
+
+                saveState();
+                refreshUI();
+                return;
+            }
+
+            if (!task.completed) {
+                task.completed = true;
+                task.completedAt = new Date().toISOString();
+                if (active) {
+                    const earned = awardProfilePoints(active.id, ptsValue, 'tarea completada');
+                    task.completedByProfileId = active.id;
+                    task.completedByName = active.name;
+                    task.pointsAwarded = earned;
+                } else {
+                    task.completedByProfileId = null;
+                    task.completedByName = 'Sin perfil activo';
+                    task.pointsAwarded = 0;
+                    showToast('Tarea completada (activa un perfil para sumar puntos)');
                 }
             } else {
-                if (item.purchasedByProfileId && item.pointsAwarded) {
-                    awardProfilePoints(item.purchasedByProfileId, -item.pointsAwarded);
+                if (task.completedByProfileId && task.pointsAwarded) {
+                    awardProfilePoints(task.completedByProfileId, -task.pointsAwarded);
                 }
-                item.purchased = false;
-                item.purchasedAt = null;
-                item.purchasedByProfileId = null;
-                item.purchasedByName = null;
-                item.pointsAwarded = 0;
+                task.completed = false;
+                task.completedAt = null;
+                task.completedByProfileId = null;
+                task.completedByName = null;
+                task.pointsAwarded = 0;
             }
 
             saveState();
@@ -1958,89 +1826,418 @@
                 showToast('Solo un perfil con Rango Administrador puede limpiar artículos en bloque.');
                 return;
             }
-            const count = state.acquisitions.filter(a => a.purchased).length;
-            if (!count) {
-                showToast('No hay artículos marcados como adquiridos');
-                return;
-            }
-            state.acquisitions = state.acquisitions.filter(a => !a.purchased);
-            saveState();
-            refreshUI();
-            showToast(`Se eliminaron ${count} artículos adquiridos`);
+            openConfirmDialog('Limpiar adquiridos', 'Se eliminarán todos los artículos ya marcados como adquiridos.', () => {
+                state.acquisitions = state.acquisitions.filter(a => !a.purchased);
+                saveState();
+                refreshUI();
+                showToast('Artículos adquiridos eliminados');
+            });
         }
 
-        function renderAcquisitions() {
-            const container = document.getElementById('acquisitionsContainer');
-            const statusFilter = document.getElementById('filterAcqStatus').value;
-            const storeFilter = document.getElementById('filterAcqStore').value;
+        function renderTasks() {
+            const container = document.getElementById('tasksContainer');
+            const statusFilter = document.getElementById('filterTaskStatus') ? document.getElementById('filterTaskStatus').value : 'all';
+            const priorityFilter = document.getElementById('filterTaskPriority') ? document.getElementById('filterTaskPriority').value : 'all';
+            const profileFilter = document.getElementById('filterTaskProfile') ? document.getElementById('filterTaskProfile').value : 'all';
 
-            const filtered = state.acquisitions
-                .filter(a => {
-                    if (statusFilter === 'pending' && a.purchased) return false;
-                    if (statusFilter === 'purchased' && !a.purchased) return false;
-                    if (statusFilter === 'very_urgent' && (!a.veryUrgent || a.purchased)) return false;
-                    if (storeFilter !== 'all' && (a.store || '') !== storeFilter) return false;
-                    return true;
-                })
-                .sort((a, b) => {
-                    if (a.purchased !== b.purchased) return a.purchased ? 1 : -1;
-                    if (a.veryUrgent !== b.veryUrgent) return a.veryUrgent ? -1 : 1;
-                    return 0;
-                });
+            const prioLabels = {
+                low: { text: 'Baja', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' },
+                medium: { text: 'Media', cls: 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300' },
+                high: { text: 'Alta', cls: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' }
+            };
+            const recLabels = {
+                once: 'Puntual',
+                daily: 'Diaria',
+                weekly: 'Semanal',
+                monthly: 'Mensual'
+            };
+
+            const filtered = state.tasks.filter(t => {
+                if (statusFilter === 'pending' && t.completed) return false;
+                if (statusFilter === 'completed' && !t.completed) return false;
+                if (priorityFilter !== 'all' && t.priority !== priorityFilter) return false;
+                if (profileFilter !== 'all' && !(Array.isArray(t.assignees) && t.assignees.includes(profileFilter))) return false;
+                return true;
+            });
 
             if (!filtered.length) {
-                container.innerHTML = `
-                    <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center space-y-2">
-                        <p class="text-sm font-medium text-slate-700 dark:text-slate-200">Lista de adquisiciones vacía</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Añade cualquier artículo, suministro o encargo desde la barra superior.</p>
-                    </div>`;
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-slate-500 dark:text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">No hay tareas que coincidan con los filtros seleccionados.</div>`;
                 return;
             }
 
-            container.innerHTML = filtered.map(item => {
-                const ptsReward = item.veryUrgent ? ACQUISITION_POINTS_URGENT : ACQUISITION_POINTS_STANDARD;
-                return `
-                <div class="animate-card-in card-hover-lift bg-white dark:bg-slate-900 border ${item.veryUrgent && !item.purchased ? 'border-rose-300 dark:border-rose-800 bg-rose-50/30 dark:bg-rose-950/20' : 'border-slate-200 dark:border-slate-800'} rounded-2xl px-4 py-3 flex items-center justify-between gap-3 ${item.purchased ? 'opacity-75' : ''}">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <button type="button" onclick="toggleAcquisitionPurchased('${item.id}')"
-                            class="w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 transition ${item.purchased ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 dark:border-slate-600 hover:border-slate-500'}">
-                            ${item.purchased ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-                        </button>
+            container.innerHTML = filtered.map(t => {
+                const prio = prioLabels[t.priority] || prioLabels.medium;
+                const ptsReward = TASK_POINTS_BY_PRIORITY[t.priority] || 25;
+                const completerProfile = t.completedByProfileId ? state.profiles.find(item => item.id === t.completedByProfileId) : null;
+                const assigneesList = Array.isArray(t.assignees) ? t.assignees : [];
+                const isSharedTask = assigneesList.length > 1;
+                const claimedList = Array.isArray(t.claimedBy) ? t.claimedBy : [];
+                const activeProfile = getActiveProfile();
+                const isCheckedForView = isSharedTask
+                    ? (activeProfile ? claimedList.some(c => c.profileId === activeProfile.id) : t.completed)
+                    : Boolean(t.completed);
 
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-sm font-medium ${item.purchased ? 'line-through text-slate-400' : ''}">${escapeHTML(item.name)}</span>
-                                ${item.quantity ? `<span class="text-xs font-mono px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHTML(item.quantity)}</span>` : ''}
-                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">+${ptsReward} pts</span>
-                                ${item.veryUrgent && !item.purchased ? `
-                                    <span class="badge-very-urgent inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-rose-600 text-white">
-                                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                                        Muy urgente
-                                    </span>` : ''}
+                const assigneesHTML = assigneesList.map(pid => {
+                    const p = state.profiles.find(item => item.id === pid);
+                    if (!p) return '';
+                    const bg = normalizeHexColor(p.color);
+                    const fg = getContrastingTextColor(bg);
+                    const bd = isVeryLightColor(bg) ? '#CBD5E1' : bg;
+                    const hasClaimed = isSharedTask && claimedList.some(c => c.profileId === p.id);
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-medium" style="background-color:${bg};color:${fg};border:1px solid ${bd};">
+                        <span>${escapeHTML(p.name)}</span>
+                        ${isSharedTask ? `<span class="text-[10px] opacity-85">${hasClaimed ? '· Canjeada' : '· Pendiente'}</span>` : ''}
+                    </span>`;
+                }).join('');
+
+                return `
+                    <div class="animate-card-in card-hover-lift bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3 ${t.completed ? 'opacity-80' : ''}">
+                        <div class="space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <button type="button" onclick="toggleTaskComplete('${t.id}')" class="flex items-start gap-2.5 text-left group min-w-0">
+                                    <span class="mt-0.5 w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 transition ${isCheckedForView ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 dark:border-slate-600 group-hover:border-slate-500'}">
+                                        ${isCheckedForView ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                                    </span>
+                                    <span class="text-sm font-medium break-words ${t.completed ? 'line-through text-slate-400' : ''}">${escapeHTML(t.title)}</span>
+                                </button>
+                                <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+                                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">+${ptsReward} pts${isSharedTask ? ' c/u' : ''}</span>
+                                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-medium ${prio.cls}">${prio.text}</span>
+                                </div>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                                ${item.store ? `<span>Comercio: <strong class="font-medium text-slate-700 dark:text-slate-300">${escapeHTML(item.store)}</strong></span>` : ''}
-                                ${item.category ? `<span>· ${escapeHTML(item.category)}</span>` : ''}
-                                ${item.requestedBy ? `<span>· Solicitado por ${escapeHTML(item.requestedBy)}</span>` : ''}
-                                ${item.purchased && item.purchasedByName ? `<span class="text-emerald-700 dark:text-emerald-400 font-medium">· Comprado por ${escapeHTML(item.purchasedByName)}${item.pointsAwarded ? ` (+${item.pointsAwarded} pts)` : ''}</span>` : ''}
+
+                            ${t.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 pl-7 break-words">${escapeHTML(t.notes)}</p>` : ''}
+
+                            <div class="flex flex-wrap items-center gap-1.5 pl-7">
+                                <span class="text-[11px] px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${recLabels[t.recurrence] || 'Puntual'}</span>
+                                ${t.dueDate ? `<span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHTML(t.dueDate)}</span>` : ''}
+                                ${assigneesHTML}
                             </div>
+
+                            ${isSharedTask && claimedList.length > 0 ? `
+                                <div class="ml-7 mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-emerald-700 dark:text-emerald-300">
+                                    <span>Canjeado por:</span>
+                                    ${claimedList.map(c => `<span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 font-medium">${escapeHTML(c.name)} (+${c.pointsAwarded || ptsReward} pts)</span>`).join('')}
+                                </div>
+                            ` : ''}
+
+                            ${!isSharedTask && t.completed && t.completedByName ? `
+                                <div class="ml-7 mt-1 inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-[11px] text-emerald-800 dark:text-emerald-300">
+                                    ${completerProfile ? getProfileAvatarHTML(completerProfile, 'w-4 h-4 text-[9px]') : ''}
+                                    <span>Realizada por <strong>${escapeHTML(t.completedByName)}</strong>${t.pointsAwarded ? ` (+${t.pointsAwarded} pts)` : ''}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="flex items-center justify-end gap-1 pt-2 border-t border-slate-100 dark:border-slate-800/70">
+                            <button type="button" onclick="openTaskModal('${t.id}')" title="Editar tarea" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            </button>
+                            <button type="button" onclick="deleteTask('${t.id}')" title="Eliminar tarea" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </button>
                         </div>
                     </div>
+                `;
+            }).join('');
+        }
 
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="toggleAcquisitionUrgent('${item.id}')" title="Alternar Muy urgente"
-                            class="p-1.5 rounded-lg transition ${item.veryUrgent ? 'text-rose-600 bg-rose-100 dark:bg-rose-950/60' : 'text-slate-400 hover:text-rose-600'}">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        </button>
-                        <button type="button" onclick="openAcquisitionModal('${item.id}')" title="Editar" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+        function openTaskModal(taskId = null) {
+            const task = taskId ? state.tasks.find(t => t.id === taskId) : null;
+            document.getElementById('taskEditId').value = task ? task.id : '';
+            document.getElementById('taskModalTitle').textContent = task ? 'Editar Tarea' : 'Nueva Tarea';
+            document.getElementById('taskTitleInput').value = task ? task.title : '';
+            document.getElementById('taskPriorityInput').value = task ? (task.priority || 'medium') : 'medium';
+            document.getElementById('taskRecurrenceInput').value = task ? (task.recurrence || 'once') : 'once';
+            document.getElementById('taskDueDateInput').value = task ? (task.dueDate || '') : '';
+            document.getElementById('taskNotesInput').value = task ? (task.notes || '') : '';
+
+            const selectedAssignees = task && Array.isArray(task.assignees) ? task.assignees : [];
+            const box = document.getElementById('taskAssigneesCheckboxes');
+            if (!state.profiles.length) {
+                box.innerHTML = `<span class="text-xs text-slate-400">Crea perfiles primero para asignar tareas.</span>`;
+            } else {
+                box.innerHTML = state.profiles.map(p => {
+                    const checked = selectedAssignees.includes(p.id);
+                    return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs cursor-pointer ${checked ? 'border-slate-900 dark:border-slate-100 bg-slate-100 dark:bg-slate-800 font-medium' : 'border-slate-200 dark:border-slate-700'}">
+                        <input type="checkbox" value="${p.id}" ${checked ? 'checked' : ''} class="task-assignee-cb rounded">
+                        <span>${escapeHTML(p.name)}</span>
+                    </label>`;
+                }).join('');
+            }
+            openModal('taskModal');
+        }
+
+        function saveTask(e) {
+            e.preventDefault();
+            const editId = document.getElementById('taskEditId').value;
+            const title = document.getElementById('taskTitleInput').value.trim();
+            const priority = document.getElementById('taskPriorityInput').value;
+            const recurrence = document.getElementById('taskRecurrenceInput').value;
+            const dueDate = document.getElementById('taskDueDateInput').value;
+            const notes = document.getElementById('taskNotesInput').value.trim();
+            const assignees = [...document.querySelectorAll('.task-assignee-cb:checked')].map(cb => cb.value);
+
+            if (!title) return;
+
+            if (editId) {
+                const task = state.tasks.find(t => t.id === editId);
+                if (!task) return;
+                task.title = title;
+                task.priority = priority;
+                task.recurrence = recurrence;
+                task.dueDate = dueDate;
+                task.notes = notes;
+                task.assignees = assignees;
+            } else {
+                state.tasks.unshift({
+                    id: 'task_' + Date.now(),
+                    title,
+                    priority,
+                    recurrence,
+                    dueDate,
+                    notes,
+                    assignees,
+                    claimedBy: [],
+                    completed: false,
+                    completedAt: null,
+                    completedByProfileId: null,
+                    completedByName: null,
+                    pointsAwarded: 0,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            closeModal('taskModal');
+            saveState();
+            refreshUI();
+            showToast('Tarea guardada');
+        }
+
+        function deleteTask(id) {
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            saveState();
+            refreshUI();
+            showToast('Tarea eliminada');
+        }
+
+        function renderInventory() {
+            const container = document.getElementById('inventoryContainer');
+            const query = (document.getElementById('searchInventoryInput')?.value || '').trim().toLowerCase();
+            const roomFilter = document.getElementById('filterInventoryRoom')?.value || 'all';
+
+            const filtered = state.inventory.filter(item => {
+                if (roomFilter !== 'all' && item.room !== roomFilter) return false;
+                if (!query) return true;
+                return [item.name, item.room, item.spot, item.notes]
+                    .some(val => String(val || '').toLowerCase().includes(query));
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-slate-500 dark:text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">No hay objetos registrados con ese criterio.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="animate-card-in card-hover-lift bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-sm font-semibold break-words">${escapeHTML(item.name)}</h3>
+                            <span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">${escapeHTML(item.room)}</span>
+                        </div>
+                        <p class="text-xs text-slate-700 dark:text-slate-300 font-medium break-words">Ubicación: ${escapeHTML(item.spot)}</p>
+                        ${item.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 break-words">${escapeHTML(item.notes)}</p>` : ''}
+                    </div>
+                    <div class="flex items-center justify-end gap-1 pt-2 border-t border-slate-100 dark:border-slate-800/70">
+                        <button type="button" onclick="openInventoryModal('${item.id}')" title="Editar ubicación" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                         </button>
-                        <button type="button" onclick="deleteAcquisition('${item.id}')" title="Eliminar" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600">
+                        <button type="button" onclick="deleteInventoryItem('${item.id}')" title="Eliminar objeto" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                         </button>
                     </div>
                 </div>
-            `;
+            `).join('');
+        }
+
+        function openInventoryModal(invId = null) {
+            const item = invId ? state.inventory.find(i => i.id === invId) : null;
+            document.getElementById('invEditId').value = item ? item.id : '';
+            document.getElementById('inventoryModalTitle').textContent = item ? 'Editar Ubicación de Objeto' : 'Registrar Ubicación de Objeto';
+            document.getElementById('invNameInput').value = item ? item.name : '';
+            document.getElementById('invRoomInput').value = item ? item.room : '';
+            document.getElementById('invSpotInput').value = item ? item.spot : '';
+            document.getElementById('invNotesInput').value = item ? (item.notes || '') : '';
+            openModal('inventoryModal');
+        }
+
+        function saveInventoryItem(e) {
+            e.preventDefault();
+            const editId = document.getElementById('invEditId').value;
+            const name = document.getElementById('invNameInput').value.trim();
+            const room = document.getElementById('invRoomInput').value.trim();
+            const spot = document.getElementById('invSpotInput').value.trim();
+            const notes = document.getElementById('invNotesInput').value.trim();
+
+            if (!name || !room || !spot) return;
+
+            if (editId) {
+                const item = state.inventory.find(i => i.id === editId);
+                if (!item) return;
+                item.name = name;
+                item.room = room;
+                item.spot = spot;
+                item.notes = notes;
+            } else {
+                state.inventory.unshift({
+                    id: 'inv_' + Date.now(),
+                    name,
+                    room,
+                    spot,
+                    notes,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            closeModal('inventoryModal');
+            saveState();
+            refreshUI();
+            showToast('Ubicación guardada');
+        }
+
+        function deleteInventoryItem(id) {
+            state.inventory = state.inventory.filter(i => i.id !== id);
+            saveState();
+            refreshUI();
+            showToast('Objeto eliminado del inventario');
+        }
+
+        function toggleAcquisitionPurchased(id) {
+            const item = state.acquisitions.find(a => a.id === id);
+            if (!item) return;
+
+            const basePts = item.veryUrgent ? ACQUISITION_POINTS_URGENT : ACQUISITION_POINTS_STANDARD;
+            const shopper = getEffectiveShopperProfile();
+
+            if (!item.purchased) {
+                item.purchased = true;
+                if (shopper) {
+                    const earned = awardProfilePoints(shopper.id, basePts, item.veryUrgent ? 'compra muy urgente' : 'compra realizada');
+                    item.purchasedByProfileId = shopper.id;
+                    item.purchasedByName = shopper.name;
+                    item.pointsAwarded = earned;
+                } else {
+                    item.purchasedByProfileId = null;
+                    item.purchasedByName = 'Sin perfil';
+                    item.pointsAwarded = 0;
+                    showToast('Artículo marcado como adquirido');
+                }
+            } else {
+                if (item.purchasedByProfileId && item.pointsAwarded) {
+                    awardProfilePoints(item.purchasedByProfileId, -item.pointsAwarded);
+                }
+                item.purchased = false;
+                item.purchasedByProfileId = null;
+                item.purchasedByName = null;
+                item.pointsAwarded = 0;
+            }
+
+            saveState();
+            refreshUI();
+        }
+
+        function openAcquisitionModal(acqId) {
+            const item = state.acquisitions.find(a => a.id === acqId);
+            if (!item) return;
+            document.getElementById('acqEditId').value = item.id;
+            document.getElementById('acqNameInput').value = item.name || '';
+            document.getElementById('acqQtyInput').value = item.quantity || '';
+            document.getElementById('acqStoreInput').value = item.store || '';
+            document.getElementById('acqCategoryInput').value = item.category || '';
+            document.getElementById('acqVeryUrgentInput').checked = Boolean(item.veryUrgent);
+            openModal('acquisitionModal');
+        }
+
+        function saveAcquisitionEdit(e) {
+            e.preventDefault();
+            const id = document.getElementById('acqEditId').value;
+            const item = state.acquisitions.find(a => a.id === id);
+            if (!item) return;
+
+            item.name = document.getElementById('acqNameInput').value.trim();
+            item.quantity = document.getElementById('acqQtyInput').value.trim();
+            item.store = document.getElementById('acqStoreInput').value.trim();
+            item.category = document.getElementById('acqCategoryInput').value.trim();
+            item.veryUrgent = Boolean(document.getElementById('acqVeryUrgentInput').checked);
+
+            closeModal('acquisitionModal');
+            saveState();
+            refreshUI();
+            showToast('Artículo actualizado');
+        }
+
+        function renderAcquisitions() {
+            const container = document.getElementById('acquisitionsContainer');
+            const statusFilter = document.getElementById('filterAcqStatus')?.value || 'all';
+            const storeFilter = document.getElementById('filterAcqStore')?.value || 'all';
+
+            const filtered = state.acquisitions.filter(item => {
+                if (statusFilter === 'pending' && item.purchased) return false;
+                if (statusFilter === 'purchased' && !item.purchased) return false;
+                if (statusFilter === 'very_urgent' && (!item.veryUrgent || item.purchased)) return false;
+                if (storeFilter !== 'all' && item.store !== storeFilter) return false;
+                return true;
+            });
+
+            filtered.sort((a, b) => {
+                if (Boolean(a.purchased) !== Boolean(b.purchased)) return a.purchased ? 1 : -1;
+                if (Boolean(a.veryUrgent) !== Boolean(b.veryUrgent)) return a.veryUrgent ? -1 : 1;
+                return 0;
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="text-center py-10 text-xs text-slate-500 dark:text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">No hay artículos en la lista con este filtro.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const ptsLabel = item.veryUrgent ? `+${ACQUISITION_POINTS_URGENT} pts` : `+${ACQUISITION_POINTS_STANDARD} pts`;
+                return `
+                    <div class="animate-card-in card-hover-lift bg-white dark:bg-slate-900 border ${item.veryUrgent && !item.purchased ? 'border-rose-300 dark:border-rose-800/80' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-3.5 sm:px-4 flex items-center justify-between gap-3 ${item.purchased ? 'opacity-70' : ''}">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <button type="button" onclick="toggleAcquisitionPurchased('${item.id}')" class="mt-0.5 w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 transition ${item.purchased ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 dark:border-slate-600 hover:border-slate-500'}">
+                                ${item.purchased ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                            </button>
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-sm font-medium break-words ${item.purchased ? 'line-through text-slate-400' : ''}">${escapeHTML(item.name)}</span>
+                                    ${item.quantity ? `<span class="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHTML(item.quantity)}</span>` : ''}
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">${ptsLabel}</span>
+                                    ${item.veryUrgent && !item.purchased ? `<span class="badge-very-urgent text-[11px] font-semibold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Muy urgente</span>` : ''}
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                                    ${item.store ? `<span>Comercio: <strong class="font-medium text-slate-700 dark:text-slate-300">${escapeHTML(item.store)}</strong></span>` : ''}
+                                    ${item.category ? `<span>· ${escapeHTML(item.category)}</span>` : ''}
+                                    ${item.requestedBy ? `<span>· Solicitado por ${escapeHTML(item.requestedBy)}</span>` : ''}
+                                    ${item.purchased && item.purchasedByName ? `<span class="text-emerald-700 dark:text-emerald-400 font-medium">· Comprado por ${escapeHTML(item.purchasedByName)}${item.pointsAwarded ? ` (+${item.pointsAwarded} pts)` : ''}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="toggleAcquisitionUrgent('${item.id}')" title="Alternar Muy urgente"
+                                class="p-1.5 rounded-lg transition ${item.veryUrgent ? 'text-rose-600 bg-rose-100 dark:bg-rose-950/60' : 'text-slate-400 hover:text-rose-600'}">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            </button>
+                            <button type="button" onclick="openAcquisitionModal('${item.id}')" title="Editar" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            </button>
+                            <button type="button" onclick="deleteAcquisition('${item.id}')" title="Eliminar" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
             }).join('');
         }
 
@@ -2050,7 +2247,8 @@
             const topPointsBadge = document.getElementById('statTopPointsBadge');
             if (state.profiles.length > 0 && topPointsBadge) {
                 const leader = [...state.profiles].sort((a, b) => Number(b.points || 0) - Number(a.points || 0))[0];
-                topPointsBadge.textContent = `${escapeHTML(leader.name)}: ${Number(leader.points || 0)} pts`;
+                ensureProfilePointStats(leader);
+                topPointsBadge.textContent = `${escapeHTML(leader.name)} · ${Number(leader.points || 0)} pts`;
                 topPointsBadge.classList.remove('hidden');
             } else if (topPointsBadge) {
                 topPointsBadge.classList.add('hidden');
@@ -2070,7 +2268,6 @@
                 urgentBadge.classList.add('hidden');
             }
 
-            // Estancias únicas
             const rooms = [...new Set(state.inventory.map(i => i.room).filter(Boolean))].sort();
             const roomFilter = document.getElementById('filterInventoryRoom');
             if (roomFilter) {
@@ -2080,7 +2277,6 @@
             const dlRooms = document.getElementById('datalistRooms');
             if (dlRooms) dlRooms.innerHTML = rooms.map(r => `<option value="${escapeHTML(r)}">`).join('');
 
-            // Comercios, categorías y nombres previos en adquisiciones
             const stores = [...new Set(state.acquisitions.map(a => a.store).filter(Boolean))].sort();
             const storeFilter = document.getElementById('filterAcqStore');
             if (storeFilter) {
@@ -2100,12 +2296,16 @@
         }
 
         function refreshUI() {
+            state.profiles.forEach(p => ensureProfilePointStats(p));
             applyActiveProfileButtonTheme();
             renderProfileSelector();
             updateCountersAndDatalists();
             renderTasks();
             renderInventory();
             renderAcquisitions();
+            if (document.getElementById('leaderboardModal')?.classList.contains('flex')) {
+                renderLeaderboard();
+            }
             switchTab(activeTab);
         }
 
@@ -2118,7 +2318,7 @@
 
         function exportDatabaseJSON() {
             const payload = {
-                system: 'StartTasks',
+                system: 'DomusHub',
                 exportedAt: new Date().toISOString(),
                 data: state
             };
@@ -2126,7 +2326,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `starttasks-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `domushub-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('Respaldo JSON descargado');
@@ -2220,7 +2420,6 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // Inicialización segura tras cargar el DOM
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('headerDeviceId').textContent = CURRENT_DEVICE_ID;
             initTheme();
