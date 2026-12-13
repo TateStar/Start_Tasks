@@ -1,8 +1,8 @@
 services:
   domushub:
     build:
-    context: .
-    dockerfile: Dockerfile
+      context: .
+      dockerfile: Dockerfile
     container_name: domushub-server
     restart: unless-stopped
     environment:
@@ -25,4 +25,4 @@ services:
 
 networks:
   domushub-net:
-  driver: bridge
+    driver: bridge
