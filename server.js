@@ -5,7 +5,7 @@ const { spawn } = require('child_process');
 
 const API_PORT = Number(process.env.API_PORT || 3000);
 const DATA_DIR = process.env.DATA_DIR || '/data';
-const STATE_FILE = process.env.STATE_FILE || path.join(DATA_DIR, 'domushub-state.json');
+const STATE_FILE = process.env.STATE_FILE || path.join(DATA_DIR, 'starttasks-state.json');
 
 const EMPTY_STATE = {
     profiles: [],
@@ -21,7 +21,7 @@ function ensureStorage() {
     fs.mkdirSync(DATA_DIR, { recursive: true });
     if (!fs.existsSync(STATE_FILE)) {
         const initialDoc = {
-            system: 'DomusHub',
+            system: 'StartTasks',
             schemaVersion: 1,
             updatedAt: new Date().toISOString(),
             data: EMPTY_STATE
@@ -66,15 +66,15 @@ function readStateDocument() {
         const parsed = JSON.parse(rawText);
         const cleanData = sanitizeData(parsed);
         return {
-            system: 'DomusHub',
+            system: 'StartTasks',
             schemaVersion: 1,
             updatedAt: parsed.updatedAt || fs.statSync(STATE_FILE).mtime.toISOString(),
             data: cleanData
         };
     } catch (err) {
-        console.error('[DomusHub API] Error leyendo estado en disco:', err.message);
+        console.error('[StartTasks API] Error leyendo estado en disco:', err.message);
         return {
-            system: 'DomusHub',
+            system: 'StartTasks',
             schemaVersion: 1,
             updatedAt: new Date().toISOString(),
             data: { ...EMPTY_STATE }
@@ -88,7 +88,7 @@ function readStateDocument() {
 function writeStateDocument(incomingData) {
     ensureStorage();
     const doc = {
-        system: 'DomusHub',
+        system: 'StartTasks',
         schemaVersion: 1,
         updatedAt: new Date().toISOString(),
         data: sanitizeData(incomingData)
@@ -110,7 +110,7 @@ const apiServer = http.createServer((req, res) => {
         res.writeHead(200);
         res.end(JSON.stringify({
             status: 'ok',
-            service: 'domushub-api',
+            service: 'starttasks-api',
             arch: process.arch,
             platform: process.platform,
             stateFile: STATE_FILE,
@@ -156,18 +156,18 @@ const apiServer = http.createServer((req, res) => {
 ensureStorage();
 
 apiServer.listen(API_PORT, '127.0.0.1', () => {
-    console.log(`[DomusHub API] Escuchando en 127.0.0.1:${API_PORT} (archivo: ${STATE_FILE})`);
+    console.log(`[StartTasks API] Escuchando en 127.0.0.1:${API_PORT} (archivo: ${STATE_FILE})`);
 
     // Iniciar Nginx en primer plano gestionado por este proceso principal
     const nginxProc = spawn('nginx', ['-g', 'daemon off;'], { stdio: 'inherit' });
 
     nginxProc.on('exit', (code) => {
-        console.log(`[DomusHub] Nginx finalizó con código ${code}`);
+        console.log(`[StartTasks] Nginx finalizó con código ${code}`);
         process.exit(code || 0);
     });
 
     const shutdown = (signal) => {
-        console.log(`[DomusHub] Recibida señal ${signal}, cerrando servicios...`);
+        console.log(`[StartTasks] Recibida señal ${signal}, cerrando servicios...`);
         nginxProc.kill('SIGTERM');
         apiServer.close(() => process.exit(0));
     };

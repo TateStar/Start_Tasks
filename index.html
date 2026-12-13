@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DomusHub — Gestión Integral del Hogar</title>
+    <title>StartTasks — Gestión Integral del Hogar</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,7 +130,7 @@
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <span class="font-semibold tracking-tight text-base sm:text-lg truncate">DomusHub</span>
+                        <span class="font-semibold tracking-tight text-base sm:text-lg truncate">StartTasks</span>
                         <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                             <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             <span id="syncStatusText">Local</span>
@@ -719,11 +719,11 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'domushub_state_v2';
-        const DEVICE_ID_KEY = 'domushub_device_id';
-        const ACTIVE_PROFILE_KEY = 'domushub_active_profile';
-        const SHOPPING_RUNNER_KEY = 'domushub_shopping_runner';
-        const THEME_KEY = 'domushub_theme';
+        const STORAGE_KEY = 'starttasks_state_v2';
+        const DEVICE_ID_KEY = 'starttasks_device_id';
+        const ACTIVE_PROFILE_KEY = 'starttasks_active_profile';
+        const SHOPPING_RUNNER_KEY = 'starttasks_shopping_runner';
+        const THEME_KEY = 'starttasks_theme';
         const MAX_DEVICES_PER_PROFILE = 2;
 
         const TASK_POINTS_BY_PRIORITY = {
@@ -2118,7 +2118,7 @@
 
         function exportDatabaseJSON() {
             const payload = {
-                system: 'DomusHub',
+                system: 'StartTasks',
                 exportedAt: new Date().toISOString(),
                 data: state
             };
@@ -2126,7 +2126,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `domushub-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `starttasks-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('Respaldo JSON descargado');

@@ -10,7 +10,7 @@ WORKDIR /app
 COPY nginx.conf /etc/nginx/http.d/default.conf
 COPY server.js /app/server.js
 
-# Copiar la aplicación frontend DomusHub
+# Copiar la aplicación frontend StartTasks
 COPY index.html /app/public/index.html
 
 # Permisos de ejecución para el proceso unificado de Nginx + API Node.js
@@ -21,7 +21,7 @@ ENV NODE_ENV=production
 ENV PORT=8080
 ENV API_PORT=3000
 ENV DATA_DIR=/data
-ENV STATE_FILE=/data/domushub-state.json
+ENV STATE_FILE=/data/starttasks-state.json
 
 EXPOSE 8080
 
