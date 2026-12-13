@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DomusHub — Sistema de Organización del Hogar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografías editoriales: Plus Jakarta Sans e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        surface: {
+                            light: '#ffffff',
+                            dark: '#111318',
+                        },
+                        canvas: {
+                            light: '#f8fafc',
+                            dark: '#0a0b0e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --ring-focus: rgba(15, 23, 42, 0.12);
+        }
+        .dark {
+            --ring-focus: rgba(248, 250, 252, 0.14);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        @keyframes panelReveal {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-reveal {
+            animation: panelReveal 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Scrollbars sutiles */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-canvas-light text-slate-900 dark:bg-canvas-dark dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col selection:bg-slate-900 selection:text-white dark:selection:bg-white dark:selection:text-slate-900">
+
+    <!-- ========================================================== -->
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR                               -->
+    <!-- ========================================================== -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#111318]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/90">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="h-16 flex items-center justify-between gap-4">
+                <!-- Logotipo Vectorial Geométrico de Marca -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-white flex items-center justify-center shadow-sm shrink-0">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white dark:text-slate-900">
+                            <path d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M9 21V13H15V21" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="12" cy="8.5" r="1.25" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-none">DomusHub</span>
+                            <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700">Local</span>
+                        </div>
+                        <span id="syncStatusLabel" class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+                            <span>Sincronizado localmente</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Acciones Globales -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openModal('profilesModal')" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/80 text-xs font-semibold transition active:scale-[0.98]">
+                        <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <span class="hidden md:inline">Perfiles</span>
+                        <span id="profilesCountBadge" class="px-1.5 py-0.2 rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-[10px] font-bold">0</span>
+                    </button>
+
+                    <button onclick="openModal('backupModal')" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/80 text-xs font-semibold transition active:scale-[0.98]" title="Copia de seguridad y transferencia de datos">
+                        <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span class="hidden md:inline">Datos y Copia</span>
+                    </button>
+
+                    <button onclick="openServerModal()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/80 text-xs font-semibold transition active:scale-[0.98]" title="Estado del servidor y despliegue en Raspberry Pi">
+                        <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+                        </svg>
+                        <span class="hidden lg:inline">Servidor / Pi</span>
+                    </button>
+
+                    <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="Alternar tema visual" class="p-2 rounded-lg bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/80 transition active:scale-[0.98]">
+                        <!-- Icono dinámico cargado por JS -->
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra Secundaria: Navegación Principal + Métricas Activas -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-t border-slate-100 dark:border-slate-800/80 gap-2">
+                <nav class="flex items-center gap-1 overflow-x-auto -mb-px" aria-label="Módulos del sistema">
+                    <button onclick="switchTab('tasks')" id="tab-tasks" class="tab-btn inline-flex items-center gap-2 px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>
+                        </svg>
+                        <span>Tareas</span>
+                        <span id="badge-tab-tasks" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">0</span>
+                    </button>
+
+                    <button onclick="switchTab('inventory')" id="tab-inventory" class="tab-btn inline-flex items-center gap-2 px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+                        </svg>
+                        <span>Ubicaciones e Inventario</span>
+                        <span id="badge-tab-inventory" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">0</span>
+                    </button>
+
+                    <button onclick="switchTab('acquisitions')" id="tab-acquisitions" class="tab-btn inline-flex items-center gap-2 px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                        </svg>
+                        <span>Adquisiciones y Compras</span>
+                        <span id="badge-tab-acquisitions" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">0</span>
+                    </button>
+                </nav>
+
+                <!-- Filtro rápido de perfiles en cabecera -->
+                <div id="headerProfilesBar" class="hidden md:flex items-center gap-1.5 py-1.5">
+                    <!-- Monogramas dinámicos -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================== -->
+    <!-- CONTENIDO PRINCIPAL                                        -->
+    <!-- ========================================================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ====================================================== -->
+        <!-- MÓDULO 1: GESTIÓN DE TAREAS                            -->
+        <!-- ====================================================== -->
+        <section id="section-tasks" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Gestión de Tareas</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Planificación, asignación de responsables y seguimiento operativo del hogar.</p>
+                </div>
+                <button onclick="openTaskModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-sm transition active:scale-[0.98]">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    <span>Nueva Tarea</span>
+                </button>
+            </div>
+
+            <!-- Barra de Filtros Avanzados -->
+            <div class="bg-white dark:bg-[#111318] p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-2.5">
+                <!-- Segmentador de Estado -->
+                <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800/90 p-1 text-xs font-semibold">
+                    <button onclick="setTaskStatusFilter('pending')" id="filter-task-pending" class="px-3 py-1.5 rounded-md transition">Pendientes</button>
+                    <button onclick="setTaskStatusFilter('completed')" id="filter-task-completed" class="px-3 py-1.5 rounded-md transition">Completadas</button>
+                    <button onclick="setTaskStatusFilter('all')" id="filter-task-all" class="px-3 py-1.5 rounded-md transition">Todas</button>
+                </div>
+
+                <div class="h-5 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
+
+                <!-- Filtro Responsable -->
+                <select id="taskProfileFilter" onchange="renderTasks()" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                    <option value="all">Responsable: Todos</option>
+                </select>
+
+                <!-- Filtro Prioridad -->
+                <select id="taskPriorityFilter" onchange="renderTasks()" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                    <option value="all">Prioridad: Todas</option>
+                    <option value="urgente">Urgente</option>
+                    <option value="alta">Alta</option>
+                    <option value="media">Media</option>
+                    <option value="baja">Baja</option>
+                </select>
+
+                <!-- Filtro Frecuencia -->
+                <select id="taskFrequencyFilter" onchange="renderTasks()" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                    <option value="all">Frecuencia: Todas</option>
+                    <option value="unica">Única</option>
+                    <option value="diaria">Diaria</option>
+                    <option value="semanal">Semanal</option>
+                    <option value="mensual">Mensual</option>
+                </select>
+            </div>
+
+            <!-- Contenedor de Tareas -->
+            <div id="tasksContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <!-- Renderizado dinámico -->
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- MÓDULO 2: UBICACIONES E INVENTARIO                     -->
+        <!-- ====================================================== -->
+        <section id="section-inventory" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Ubicaciones e Inventario</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Catálogo estructurado de artículos, documentación y almacenamiento por estancia.</p>
+                </div>
+                <button onclick="openInventoryModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-sm transition active:scale-[0.98]">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    <span>Registrar Artículo</span>
+                </button>
+            </div>
+
+            <!-- Buscador Multicampo y Filtro por Estancia -->
+            <div class="bg-white dark:bg-[#111318] p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" id="inventorySearchInput" oninput="renderInventory()" placeholder="Buscar por nombre, estancia, contenedor o etiqueta..." class="w-full pl-10 pr-9 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                    <button onclick="clearInventorySearch()" id="clearInventorySearchBtn" aria-label="Limpiar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="sm:w-60">
+                    <select id="inventoryRoomFilter" onchange="renderInventory()" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                        <option value="all">Estancia: Todas</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid de Inventario -->
+            <div id="inventoryContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Renderizado dinámico -->
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- MÓDULO 3: ADQUISICIONES Y COMPRAS UNIVERSALES          -->
+        <!-- ====================================================== -->
+        <section id="section-acquisitions" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Adquisiciones y Compras</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Registro universal de suministros, encargos o compras para cualquier comercio o sector.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearAcquiredItems()" id="clearAcquiredBtn" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:hover:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 text-xs font-semibold transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        <span>Archivar adquiridos</span>
+                    </button>
+                    <button onclick="openAcquisitionModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-sm transition active:scale-[0.98]">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        <span>Nueva Adquisición</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Entrada Rápida Universal -->
+            <form onsubmit="handleQuickAcquisition(event)" class="bg-white dark:bg-[#111318] p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-4">
+                        <label for="quickAcqName" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Artículo o encargo *</label>
+                        <input type="text" id="quickAcqName" required placeholder="Nombre del artículo o suministro..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="quickAcqQty" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Cantidad / Unidad</label>
+                        <input type="text" id="quickAcqQty" placeholder="Ej. 2 uds, 1 caja..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                    </div>
+
+                    <div class="sm:col-span-3">
+                        <label for="quickAcqStore" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Comercio / Proveedor</label>
+                        <input type="text" id="quickAcqStore" list="dynamicStoresList" placeholder="Supermercado, farmacia, ferretería..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                    </div>
+
+                    <div class="sm:col-span-3 flex items-end gap-2">
+                        <div class="flex-1">
+                            <label for="quickAcqCategory" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Categoría libre</label>
+                            <input type="text" id="quickAcqCategory" list="dynamicCategoriesList" placeholder="Hogar, oficina, salud..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                        </div>
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-semibold transition active:scale-[0.98] h-[38px] shrink-0">
+                            Añadir
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Filtros dinámicos de Adquisiciones -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="acqStoreFilter" onchange="renderAcquisitions()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#111318] border border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none">
+                        <option value="all">Comercio: Todos</option>
+                    </select>
+
+                    <select id="acqCategoryFilter" onchange="renderAcquisitions()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#111318] border border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none">
+                        <option value="all">Categoría: Todas</option>
+                    </select>
+
+                    <select id="acqStatusFilter" onchange="renderAcquisitions()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#111318] border border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none">
+                        <option value="all">Estado: Todos</option>
+                        <option value="pending">Pendientes de compra</option>
+                        <option value="acquired">Adquiridos</option>
+                    </select>
+                </div>
+
+                <div id="acqSummaryMetrics" class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    <!-- Métricas dinámicas -->
+                </div>
+            </div>
+
+            <!-- Listado de Adquisiciones -->
+            <div id="acquisitionsContainer" class="space-y-2.5">
+                <!-- Renderizado dinámico -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Datalists dinámicos alimentados únicamente por los datos que el usuario va creando -->
+    <datalist id="dynamicStoresList"></datalist>
+    <datalist id="dynamicCategoriesList"></datalist>
+    <datalist id="dynamicRoomsList"></datalist>
+
+    <!-- ========================================================== -->
+    <!-- PIE DE PÁGINA EDITORIAL                                    -->
+    <!-- ========================================================== -->
+    <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <span id="footerModeLabel">DomusHub — Sincronización local en navegador con soporte para servidor</span>
+        <div class="flex items-center gap-4">
+            <button onclick="openServerModal()" class="font-medium text-slate-700 dark:text-slate-300 hover:underline">Despliegue Raspberry Pi / Docker</button>
+            <button onclick="openModal('backupModal')" class="font-medium text-slate-700 dark:text-slate-300 hover:underline">Copia de seguridad (.JSON)</button>
+        </div>
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- MODALES DEL SISTEMA                                        -->
+    <!-- ========================================================== -->
+
+    <!-- MODAL 1: GESTIÓN DE PERFILES DEL HOGAR -->
+    <div id="profilesModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#111318] rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-reveal">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Perfiles del Hogar</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Configura los integrantes para asignar tareas y solicitudes.</p>
+                </div>
+                <button onclick="closeModal('profilesModal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6">
+                <form onsubmit="handleSaveProfile(event)" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-4">
+                    <input type="hidden" id="profileId">
+                    <div class="flex items-center justify-between">
+                        <span id="profileFormHeading" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Nuevo Perfil</span>
+                        <button type="button" id="cancelProfileEditBtn" onclick="resetProfileForm()" class="hidden text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline">Cancelar edición</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="profileName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nombre o identificador *</label>
+                            <input type="text" id="profileName" required oninput="updateMonogramPreview()" placeholder="Introduce un nombre..." class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                        </div>
+                        <div>
+                            <label for="profileRole" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Rol o etiqueta (opcional)</label>
+                            <input type="text" id="profileRole" placeholder="Ej. Administrador, Miembro..." class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4 pt-1">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Color identificativo</label>
+                            <div id="profileColorPalette" class="flex flex-wrap gap-2">
+                                <!-- Paleta generada por JS -->
+                            </div>
+                            <input type="hidden" id="profileColor" value="#0f172a">
+                        </div>
+
+                        <!-- Vista previa del monograma -->
+                        <div class="flex flex-col items-center shrink-0">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Monograma</span>
+                            <div id="monogramPreview" class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold text-white tracking-wider shadow-xs" style="background-color: #0f172a;">
+                                --
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-semibold transition">
+                        Guardar Perfil
+                    </button>
+                </form>
+
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Perfiles registrados</h3>
+                    <div id="profilesListContainer" class="space-y-2">
+                        <!-- Renderizado dinámico -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CREAR / EDITAR TAREA -->
+    <div id="taskModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#111318] rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-reveal">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h2 id="taskModalHeading" class="text-base font-bold text-slate-900 dark:text-white">Nueva Tarea</h2>
+                <button onclick="closeModal('taskModal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleSaveTask(event)" class="p-6 overflow-y-auto space-y-4">
+                <input type="hidden" id="taskId">
+
+                <div>
+                    <label for="taskTitle" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Título de la tarea *</label>
+                    <input type="text" id="taskTitle" required placeholder="Describe la actividad o responsabilidad..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Responsables asignados</label>
+                    <div id="taskProfilesCheckboxes" class="flex flex-wrap gap-2">
+                        <!-- Renderizado dinámico -->
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="taskPriority" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Prioridad</label>
+                        <select id="taskPriority" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                            <option value="baja">Baja</option>
+                            <option value="media" selected>Media</option>
+                            <option value="alta">Alta</option>
+                            <option value="urgente">Urgente</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="taskFrequency" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Frecuencia</label>
+                        <select id="taskFrequency" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                            <option value="unica">Única</option>
+                            <option value="diaria">Diaria</option>
+                            <option value="semanal">Semanal</option>
+                            <option value="mensual">Mensual</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="taskDueDate" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Fecha límite</label>
+                        <input type="date" id="taskDueDate" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="taskDescription" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Descripción u observaciones (opcional)</label>
+                    <textarea id="taskDescription" rows="2" placeholder="Instrucciones específicas o notas de ejecución..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20"></textarea>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('taskModal')" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-semibold">Guardar Tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: REGISTRAR / EDITAR UBICACIÓN DE ARTÍCULO -->
+    <div id="inventoryModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#111318] rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-reveal">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h2 id="inventoryModalHeading" class="text-base font-bold text-slate-900 dark:text-white">Registrar Ubicación</h2>
+                <button onclick="closeModal('inventoryModal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleSaveInventory(event)" class="p-6 overflow-y-auto space-y-4">
+                <input type="hidden" id="invId">
+
+                <div>
+                    <label for="invName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nombre del artículo o documento *</label>
+                    <input type="text" id="invName" required placeholder="Ej. Documentación oficial, Herramientas eléctricas..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="invRoom" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Estancia o zona *</label>
+                        <input type="text" id="invRoom" list="dynamicRoomsList" required placeholder="Ej. Estudio, Trastero, Cocina..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                    </div>
+
+                    <div>
+                        <label for="invSpot" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Ubicación exacta *</label>
+                        <input type="text" id="invSpot" required placeholder="Mueble, balda, caja, cajón..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="invSavedBy" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Registrado por (opcional)</label>
+                    <select id="invSavedBy" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                        <option value="">Sin especificar</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="invTagsNotes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Etiquetas y notas de búsqueda (opcional)</label>
+                    <textarea id="invTagsNotes" rows="2" placeholder="Palabras clave, referencia de caja o detalles adicionales..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20"></textarea>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('inventoryModal')" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-semibold">Guardar Ubicación</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: ADQUISICIÓN DETALLADA (CREAR / EDITAR) -->
+    <div id="acquisitionModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#111318] rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-reveal">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h2 id="acquisitionModalHeading" class="text-base font-bold text-slate-900 dark:text-white">Nueva Adquisición</h2>
+                <button onclick="closeModal('acquisitionModal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleSaveAcquisitionModal(event)" class="p-6 overflow-y-auto space-y-4">
+                <input type="hidden" id="acqId">
+
+                <div>
+                    <label for="acqName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Artículo, suministro o encargo *</label>
+                    <input type="text" id="acqName" required placeholder="Nombre del artículo..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:focus:ring-white/20">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="acqQty" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Cantidad y unidad</label>
+                        <input type="text" id="acqQty" placeholder="Ej. 3 unidades, 250 ml, 1 pack..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+
+                    <div>
+                        <label for="acqPriority" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Prioridad</label>
+                        <select id="acqPriority" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                            <option value="normal" selected>Normal</option>
+                            <option value="alta">Prioritaria</option>
+                            <option value="baja">Opcional / Diferible</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="acqStore" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tienda, comercio o proveedor</label>
+                        <input type="text" id="acqStore" list="dynamicStoresList" placeholder="Nombre del establecimiento..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+
+                    <div>
+                        <label for="acqCategory" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Categoría personalizada</label>
+                        <input type="text" id="acqCategory" list="dynamicCategoriesList" placeholder="Ej. Ferretería, Alimentación, Oficina..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="acqRequestedBy" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Solicitado por</label>
+                    <select id="acqRequestedBy" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                        <option value="">Sin asignar</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="acqNotes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Especificaciones o marca (opcional)</label>
+                    <textarea id="acqNotes" rows="2" placeholder="Modelo, medidas, referencia o comentarios..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm"></textarea>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('acquisitionModal')" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-semibold">Guardar Adquisición</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: COPIA DE SEGURIDAD Y PORTABILIDAD JSON -->
+    <div id="backupModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#111318] rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-reveal">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Portabilidad y Copia de Seguridad</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Exporta o importa toda la base de datos en formato estándar JSON.</p>
+                </div>
+                <button onclick="closeModal('backupModal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm">
+                <!-- Exportar -->
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                    <h3 class="font-bold text-slate-900 dark:text-white">Exportar base de datos</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Genera un archivo estructurado con todos los perfiles, tareas, ubicaciones y adquisiciones para resguardo o transferencia a otro dispositivo.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button onclick="exportDatabaseJSON()" class="flex-1 inline-flex items-center justify-center gap-2 py-2 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-xs font-semibold transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span>Descargar .JSON</span>
+                        </button>
+                        <button onclick="copyDatabaseJSON()" class="inline-flex items-center justify-center gap-2 py-2 px-4 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                            <span>Copiar JSON</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Importar -->
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                    <h3 class="font-bold text-slate-900 dark:text-white">Importar copia de seguridad</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Selecciona un archivo <code>.json</code> exportado desde DomusHub para restaurar su contenido en este navegador.
+                    </p>
+                    <input type="file" id="importJsonInput" accept=".json,application/json" onchange="importDatabaseJSON(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white dark:file:bg-white dark:file:text-slate-900 hover:file:opacity-90 cursor-pointer">
+                </div>
+
+                <!-- Restablecimiento total -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <div>
+                        <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Restablecer sistema</span>
+                        <span class="text-[11px] text-slate-400">Elimina todos los registros locales y del servidor y deja el sistema en blanco.</span>
+                    </div>
+                    <button onclick="confirmSystemReset()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 text-xs font-semibold transition">
+                        Vaciar todo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5B: SERVIDOR Y DESPLIEGUE RASPBERRY PI (DOCKER COMPOSE) -->
+    <div id="serverModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#111318] rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-reveal">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Servidor Doméstico y Raspberry Pi</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Estado de conexión API, persistencia en volumen ./data y manifiestos Docker Compose.</p>
+                </div>
+                <button onclick="closeModal('serverModal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5 text-xs">
+                <!-- Diagnóstico en vivo del backend -->
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span id="serverDiagDot" class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
+                            <span id="serverDiagTitle" class="font-bold text-slate-900 dark:text-white text-sm">Comprobando backend...</span>
+                        </div>
+                        <p id="serverDiagDetail" class="text-slate-500 dark:text-slate-400">Consultando /api/health del servidor centralizado.</p>
+                    </div>
+                    <button onclick="syncWithServer(true)" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 font-semibold shrink-0 transition">
+                        Sincronizar ahora
+                    </button>
+                </div>
+
+                <!-- Pasos de despliegue en Raspberry Pi -->
+                <div class="space-y-2">
+                    <h3 class="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Despliegue en Raspberry Pi (ARM64 / ARMv7)</h3>
+                    <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-[11px] leading-relaxed overflow-x-auto space-y-1">
+                        <div>mkdir -p ~/domushub/data && cd ~/domushub</div>
+                        <div># Coloca docker-compose.yml, Dockerfile, nginx.conf, server.js y organizador_familiar.html</div>
+                        <div>docker compose up -d --build</div>
+                        <div># Acceso desde móviles/PCs: http://&lt;IP-RASPBERRY&gt;:8080 o http://raspberrypi.local:8080</div>
+                    </div>
+                </div>
+
+                <!-- Selector de manifiestos listos para copiar -->
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-1 font-semibold">
+                            <button type="button" onclick="selectDeployManifest('compose')" id="manifest-tab-compose" class="px-2.5 py-1 rounded-md transition">docker-compose.yml</button>
+                            <button type="button" onclick="selectDeployManifest('dockerfile')" id="manifest-tab-dockerfile" class="px-2.5 py-1 rounded-md transition">Dockerfile</button>
+                            <button type="button" onclick="selectDeployManifest('nginx')" id="manifest-tab-nginx" class="px-2.5 py-1 rounded-md transition">nginx.conf</button>
+                            <button type="button" onclick="selectDeployManifest('server')" id="manifest-tab-server" class="px-2.5 py-1 rounded-md transition">server.js</button>
+                        </div>
+
+                        <button type="button" onclick="copyActiveManifest()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Copiar archivo</span>
+                        </button>
+                    </div>
+
+                    <pre id="deployManifestPreview" class="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono text-[11px] leading-relaxed overflow-x-auto max-h-64 border border-slate-800"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 6: DIÁLOGO DE CONFIRMACIÓN PERSONALIZADO -->
+    <div id="confirmModal" class="fixed inset-0 z-[60] hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#111318] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4 animate-reveal">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 id="confirmModalTitle" class="text-sm font-bold text-slate-900 dark:text-white">Confirmar acción</h3>
+                    <p id="confirmModalMessage" class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('confirmModal')" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Cancelar</button>
+                <button id="confirmModalActionBtn" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- ========================================================== -->
+    <!-- LÓGICA DE APLICACIÓN                                       -->
+    <!-- ========================================================== -->
+    <script>
+        /**
+         * CONFIGURACIÓN DE ALMACENAMIENTO Y PALETA CORPORATIVA
+         */
+        const STORAGE_KEY = 'domushub_storage_v1';
+        const THEME_KEY = 'domushub_theme_v1';
+
+        // Paleta cromática sobria y editorial para monogramas
+        const PROFILE_COLORS = [
+            '#0f172a', // Slate 900
+            '#1d4ed8', // Blue 700
+            '#047857', // Emerald 700
+            '#b45309', // Amber 700
+            '#6d28d9', // Violet 700
+            '#be123c', // Rose 700
+            '#0e7490', // Cyan 700
+            '#4338ca'  // Indigo 700
+        ];
+
+        const API_HEALTH_URL = '/api/health';
+        const API_STATE_URL = '/api/state';
+        const POLL_INTERVAL_MS = 8000;
+
+        // Estructura inicial completamente limpia (cero nombres propios y cero datos precargados)
+        function createEmptyState() {
+            return {
+                profiles: [],
+                tasks: [],
+                inventory: [],
+                acquisitions: []
+            };
+        }
+
+        let state = createEmptyState();
+        let activeTab = 'tasks';
+        let taskStatusFilter = 'pending';
+        let serverModeActive = false;
+        let serverMeta = null;
+        let lastServerUpdatedAt = null;
+        let activeManifestKey = 'compose';
+
+        const DEPLOY_MANIFESTS = {
+            compose: `services:
+  domushub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: domushub-server
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Madrid
+      - PORT=8080
+      - DATA_DIR=/data
+      - STATE_FILE=/data/domushub-state.json
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    networks:
+      - domushub-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  domushub-net:
+    driver: bridge`,
+            dockerfile: `FROM node:22-alpine AS runtime
+
+RUN apk add --no-cache nginx wget tzdata \\
+    && mkdir -p /run/nginx /var/log/nginx /data /app/public
+
+WORKDIR /app
+
+COPY nginx.conf /etc/nginx/http.d/default.conf
+COPY server.js /app/server.js
+COPY organizador_familiar.html /app/public/index.html
+
+RUN chmod +x /app/server.js \\
+    && chown -R node:node /app /data /run/nginx /var/log/nginx
+
+ENV NODE_ENV=production
+ENV PORT=8080
+ENV API_PORT=3000
+ENV DATA_DIR=/data
+ENV STATE_FILE=/data/domushub-state.json
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \\
+  CMD wget -qO- http://127.0.0.1:8080/api/health || exit 1
+
+CMD ["node", "/app/server.js"]`,
+            nginx: `server {
+    listen 8080 default_server;
+    server_name _;
+
+    root /app/public;
+    index index.html;
+
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript image/svg+xml;
+
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    location = / {
+        add_header Cache-Control "no-cache, must-revalidate" always;
+        try_files /index.html =404;
+    }
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:3000/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header Connection "";
+        add_header Cache-Control "no-store" always;
+    }
+
+    location / {
+        add_header Cache-Control "no-cache, must-revalidate" always;
+        try_files $uri $uri/ /index.html;
+    }
+}`,
+            server: `const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { spawn } = require('child_process');
+
+const API_PORT = Number(process.env.API_PORT || 3000);
+const DATA_DIR = process.env.DATA_DIR || '/data';
+const STATE_FILE = process.env.STATE_FILE || path.join(DATA_DIR, 'domushub-state.json');
+const EMPTY_STATE = { profiles: [], tasks: [], inventory: [], acquisitions: [] };
+
+function ensureStorage() {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (!fs.existsSync(STATE_FILE)) {
+        const tmp = \`\${STATE_FILE}.\${process.pid}.tmp\`;
+        fs.writeFileSync(tmp, JSON.stringify({ system: 'DomusHub', schemaVersion: 1, updatedAt: new Date().toISOString(), data: EMPTY_STATE }, null, 2), 'utf8');
+        fs.renameSync(tmp, STATE_FILE);
+    }
+}
+
+function sanitizeData(raw) {
+    const src = raw && raw.data && typeof raw.data === 'object' ? raw.data : raw;
+    if (!src || typeof src !== 'object') return { ...EMPTY_STATE };
+    return {
+        profiles: Array.isArray(src.profiles) ? src.profiles : [],
+        tasks: Array.isArray(src.tasks) ? src.tasks : [],
+        inventory: Array.isArray(src.inventory) ? src.inventory : [],
+        acquisitions: Array.isArray(src.acquisitions) ? src.acquisitions : []
+    };
+}
+
+function readStateDoc() {
+    ensureStorage();
+    try {
+        const parsed = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
+        return { system: 'DomusHub', schemaVersion: 1, updatedAt: parsed.updatedAt || new Date().toISOString(), data: sanitizeData(parsed) };
+    } catch (_) {
+        return { system: 'DomusHub', schemaVersion: 1, updatedAt: new Date().toISOString(), data: { ...EMPTY_STATE } };
+    }
+}
+
+function writeStateDoc(raw) {
+    ensureStorage();
+    const doc = { system: 'DomusHub', schemaVersion: 1, updatedAt: new Date().toISOString(), data: sanitizeData(raw) };
+    const tmp = \`\${STATE_FILE}.\${process.pid}.tmp\`;
+    fs.writeFileSync(tmp, JSON.stringify(doc, null, 2), 'utf8');
+    fs.renameSync(tmp, STATE_FILE);
+    return doc;
+}
+
+const apiServer = http.createServer((req, res) => {
+    const urlPath = (req.url || '/').split('?')[0];
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+
+    if (req.method === 'GET' && urlPath === '/api/health') {
+        res.writeHead(200);
+        res.end(JSON.stringify({ status: 'ok', arch: process.arch, stateFile: STATE_FILE, timestamp: new Date().toISOString() }));
+        return;
+    }
+    if (req.method === 'GET' && urlPath === '/api/state') {
+        res.writeHead(200);
+        res.end(JSON.stringify(readStateDoc()));
+        return;
+    }
+    if ((req.method === 'PUT' || req.method === 'POST') && urlPath === '/api/state') {
+        let body = '';
+        req.on('data', chunk => { body += chunk.toString('utf8'); });
+        req.on('end', () => {
+            try {
+                const saved = writeStateDoc(JSON.parse(body || '{}'));
+                res.writeHead(200);
+                res.end(JSON.stringify(saved));
+            } catch (_) {
+                res.writeHead(400);
+                res.end(JSON.stringify({ error: 'JSON inválido' }));
+            }
+        });
+        return;
+    }
+    res.writeHead(404);
+    res.end(JSON.stringify({ error: 'No encontrado' }));
+});
+
+ensureStorage();
+apiServer.listen(API_PORT, '127.0.0.1', () => {
+    const nginxProc = spawn('nginx', ['-g', 'daemon off;'], { stdio: 'inherit' });
+    nginxProc.on('exit', code => process.exit(code || 0));
+});`
+        };
+
+        /**
+         * INICIALIZACIÓN DEL SISTEMA
+         */
+        window.addEventListener('DOMContentLoaded', async () => {
+            initTheme();
+            loadState();
+            renderColorPalette();
+            switchTab('tasks');
+            refreshUI();
+
+            await detectServerAndInitialSync();
+            setInterval(() => {
+                if (serverModeActive) {
+                    pollServerUpdates();
+                }
+            }, POLL_INTERVAL_MS);
+        });
+
+        /**
+         * GESTIÓN DE TEMA CLARO / OSCURO
+         */
+        function initTheme() {
+            const saved = localStorage.getItem(THEME_KEY);
+            const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = saved ? saved === 'dark' : systemDark;
+            document.documentElement.classList.toggle('dark', isDark);
+            updateThemeIcon(isDark);
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+        }
+
+        function updateThemeIcon(isDark) {
+            const btn = document.getElementById('themeToggleBtn');
+            if (!btn) return;
+            btn.innerHTML = isDark
+                ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
+                : `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+        }
+
+        /**
+         * PERSISTENCIA EN LOCALSTORAGE
+         */
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    state = createEmptyState();
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                state = {
+                    profiles: Array.isArray(parsed.profiles) ? parsed.profiles : [],
+                    tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+                    inventory: Array.isArray(parsed.inventory) ? parsed.inventory : [],
+                    acquisitions: Array.isArray(parsed.acquisitions) ? parsed.acquisitions : []
+                };
+            } catch (err) {
+                console.error('Error al cargar el estado local:', err);
+                state = createEmptyState();
+            }
+        }
+
+        function saveState(notify = false, message = 'Cambios guardados') {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                updateCountersAndDatalists();
+                pulseSyncStatus();
+                if (notify) showToast(message, 'success');
+                if (serverModeActive) {
+                    pushStateToServer();
+                }
+            } catch (err) {
+                console.error('Error al guardar en localStorage:', err);
+                showToast('Error al guardar en el almacenamiento local', 'error');
+            }
+        }
+
+        function pulseSyncStatus() {
+            const label = document.getElementById('syncStatusLabel');
+            const footerLabel = document.getElementById('footerModeLabel');
+            if (!label) return;
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            if (serverModeActive) {
+                label.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span><span>Servidor activo · ${hh}:${mm}</span>`;
+                if (footerLabel) footerLabel.textContent = 'DomusHub — Servidor doméstico activo con persistencia en volumen ./data';
+            } else {
+                label.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400 inline-block"></span><span>Modo local · ${hh}:${mm}</span>`;
+                if (footerLabel) footerLabel.textContent = 'DomusHub — Modo local en navegador (compatible con servidor Docker en Raspberry Pi)';
+            }
+        }
+
+        /**
+         * SINCRONIZACIÓN CON BACKEND SERVIDOR (RASPBERRY PI) Y FALLBACK A LOCALSTORAGE
+         */
+        async function detectServerAndInitialSync() {
+            try {
+                const healthRes = await fetch(API_HEALTH_URL, { cache: 'no-store' });
+                if (!healthRes.ok) throw new Error('Health no disponible');
+                serverMeta = await healthRes.json();
+                serverModeActive = true;
+
+                const stateRes = await fetch(API_STATE_URL, { cache: 'no-store' });
+                if (stateRes.ok) {
+                    const doc = await stateRes.json();
+                    const remoteData = doc && doc.data ? doc.data : null;
+                    lastServerUpdatedAt = doc.updatedAt || null;
+
+                    const hasLocalData = (state.profiles.length + state.tasks.length + state.inventory.length + state.acquisitions.length) > 0;
+                    const hasRemoteData = remoteData && ((remoteData.profiles?.length || 0) + (remoteData.tasks?.length || 0) + (remoteData.inventory?.length || 0) + (remoteData.acquisitions?.length || 0)) > 0;
+
+                    if (hasRemoteData) {
+                        state = sanitizeIncomingState(remoteData);
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    } else if (hasLocalData) {
+                        await pushStateToServer();
+                    }
+                }
+                pulseSyncStatus();
+                refreshUI();
+            } catch (_) {
+                serverModeActive = false;
+                pulseSyncStatus();
+            } finally {
+                updateServerDiagnosticUI();
+            }
+        }
+
+        async function pushStateToServer() {
+            if (!serverModeActive) return;
+            try {
+                const res = await fetch(API_STATE_URL, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: state })
+                });
+                if (res.ok) {
+                    const doc = await res.json();
+                    lastServerUpdatedAt = doc.updatedAt || new Date().toISOString();
+                }
+            } catch (_) {
+                serverModeActive = false;
+                pulseSyncStatus();
+            }
+        }
+
+        async function pollServerUpdates() {
+            if (!serverModeActive) return;
+            try {
+                const res = await fetch(API_STATE_URL, { cache: 'no-store' });
+                if (!res.ok) return;
+                const doc = await res.json();
+                if (doc.updatedAt && doc.updatedAt !== lastServerUpdatedAt) {
+                    lastServerUpdatedAt = doc.updatedAt;
+                    state = sanitizeIncomingState(doc.data);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    refreshUI();
+                    pulseSyncStatus();
+                }
+            } catch (_) {
+                // Mantiene el estado local en caché sin interrumpir al usuario
+            }
+        }
+
+        async function syncWithServer(notifyUser = false) {
+            await detectServerAndInitialSync();
+            if (serverModeActive) {
+                await pushStateToServer();
+                if (notifyUser) showToast('Sincronizado con el servidor central', 'success');
+            } else if (notifyUser) {
+                showToast('Modo local activo (sin conexión a API de servidor)', 'success');
+            }
+        }
+
+        function sanitizeIncomingState(incoming) {
+            const src = incoming && incoming.data && typeof incoming.data === 'object' ? incoming.data : incoming;
+            if (!src || typeof src !== 'object') return createEmptyState();
+            return {
+                profiles: Array.isArray(src.profiles) ? src.profiles : [],
+                tasks: Array.isArray(src.tasks) ? src.tasks : [],
+                inventory: Array.isArray(src.inventory) ? src.inventory : [],
+                acquisitions: Array.isArray(src.acquisitions) ? src.acquisitions : []
+            };
+        }
+
+        function openServerModal() {
+            updateServerDiagnosticUI();
+            selectDeployManifest(activeManifestKey);
+            openModal('serverModal');
+        }
+
+        function updateServerDiagnosticUI() {
+            const dot = document.getElementById('serverDiagDot');
+            const title = document.getElementById('serverDiagTitle');
+            const detail = document.getElementById('serverDiagDetail');
+            if (!dot || !title || !detail) return;
+
+            if (serverModeActive) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
+                title.textContent = 'Servidor DomusHub conectado y persistente';
+                const archText = serverMeta && serverMeta.arch ? ` · Arquitectura ${serverMeta.arch}` : '';
+                const fileText = serverMeta && serverMeta.stateFile ? ` · Archivo: ${serverMeta.stateFile}` : '';
+                detail.textContent = `Sincronización multi-dispositivo activa${archText}${fileText}.`;
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-slate-400 inline-block';
+                title.textContent = 'Modo navegador local (localStorage)';
+                detail.textContent = 'Los datos se guardan en este navegador. Al desplegar con Docker Compose en tu Raspberry Pi, todos los dispositivos de la red se sincronizarán automáticamente.';
+            }
+        }
+
+        function selectDeployManifest(key) {
+            activeManifestKey = DEPLOY_MANIFESTS[key] ? key : 'compose';
+            ['compose', 'dockerfile', 'nginx', 'server'].forEach(k => {
+                const btn = document.getElementById(`manifest-tab-${k}`);
+                if (!btn) return;
+                if (k === activeManifestKey) {
+                    btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-xs');
+                    btn.classList.remove('text-slate-500', 'dark:text-slate-400');
+                } else {
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-xs');
+                    btn.classList.add('text-slate-500', 'dark:text-slate-400');
+                }
+            });
+            const preview = document.getElementById('deployManifestPreview');
+            if (preview) preview.textContent = DEPLOY_MANIFESTS[activeManifestKey];
+        }
+
+        function copyActiveManifest() {
+            const content = DEPLOY_MANIFESTS[activeManifestKey] || '';
+            const textArea = document.createElement('textarea');
+            textArea.value = content;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Manifiesto copiado al portapapeles', 'success');
+            } catch (_) {
+                showToast('No se pudo copiar el manifiesto', 'error');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        /**
+         * NAVEGACIÓN ENTRE MÓDULOS Y ACTUALIZACIÓN GLOBAL DE INTERFAZ
+         */
+        function switchTab(tabName) {
+            activeTab = ['tasks', 'inventory', 'acquisitions'].includes(tabName) ? tabName : 'tasks';
+
+            ['tasks', 'inventory', 'acquisitions'].forEach(key => {
+                const section = document.getElementById(`section-${key}`);
+                const tabBtn = document.getElementById(`tab-${key}`);
+                const isActive = key === activeTab;
+
+                if (section) {
+                    section.classList.toggle('hidden', !isActive);
+                    if (isActive) {
+                        section.classList.remove('animate-reveal');
+                        void section.offsetWidth;
+                        section.classList.add('animate-reveal');
+                    }
+                }
+
+                if (tabBtn) {
+                    if (isActive) {
+                        tabBtn.classList.add('border-slate-900', 'dark:border-white', 'text-slate-900', 'dark:text-white');
+                        tabBtn.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400', 'hover:text-slate-800', 'dark:hover:text-slate-200');
+                    } else {
+                        tabBtn.classList.remove('border-slate-900', 'dark:border-white', 'text-slate-900', 'dark:text-white');
+                        tabBtn.classList.add('border-transparent', 'text-slate-500', 'dark:text-slate-400', 'hover:text-slate-800', 'dark:hover:text-slate-200');
+                    }
+                }
+            });
+
+            refreshUI();
+        }
+
+        function refreshUI() {
+            updateCountersAndDatalists();
+            renderHeaderProfilesBar();
+            populateProfileSelectors();
+            renderTasks();
+            renderInventory();
+            renderAcquisitions();
+        }
+
+        function updateCountersAndDatalists() {
+            const profilesBadge = document.getElementById('profilesCountBadge');
+            const tasksBadge = document.getElementById('badge-tab-tasks');
+            const invBadge = document.getElementById('badge-tab-inventory');
+            const acqBadge = document.getElementById('badge-tab-acquisitions');
+
+            if (profilesBadge) profilesBadge.textContent = String(state.profiles.length);
+
+            const pendingTasksCount = state.tasks.filter(t => !t.completed).length;
+            if (tasksBadge) tasksBadge.textContent = String(pendingTasksCount);
+
+            if (invBadge) invBadge.textContent = String(state.inventory.length);
+
+            const pendingAcqCount = state.acquisitions.filter(a => !a.acquired).length;
+            if (acqBadge) acqBadge.textContent = String(pendingAcqCount);
+
+            // Actualizar datalists dinámicos a partir de los registros del usuario
+            const stores = [...new Set(state.acquisitions.map(a => (a.store || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+            const categories = [...new Set(state.acquisitions.map(a => (a.category || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+            const rooms = [...new Set(state.inventory.map(i => (i.room || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+
+            const storesDatalist = document.getElementById('dynamicStoresList');
+            const categoriesDatalist = document.getElementById('dynamicCategoriesList');
+            const roomsDatalist = document.getElementById('dynamicRoomsList');
+
+            if (storesDatalist) {
+                storesDatalist.innerHTML = stores.map(s => `<option value="${escapeHTML(s)}"></option>`).join('');
+            }
+            if (categoriesDatalist) {
+                categoriesDatalist.innerHTML = categories.map(c => `<option value="${escapeHTML(c)}"></option>`).join('');
+            }
+            if (roomsDatalist) {
+                roomsDatalist.innerHTML = rooms.map(r => `<option value="${escapeHTML(r)}"></option>`).join('');
+            }
+
+            // Actualizar selectores de filtro de comercio y categoría en Adquisiciones
+            const storeFilter = document.getElementById('acqStoreFilter');
+            if (storeFilter) {
+                const currentStore = storeFilter.value;
+                storeFilter.innerHTML = `<option value="all">Comercio: Todos</option>` +
+                    stores.map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+                if ([...storeFilter.options].some(opt => opt.value === currentStore)) {
+                    storeFilter.value = currentStore;
+                }
+            }
+
+            const catFilter = document.getElementById('acqCategoryFilter');
+            if (catFilter) {
+                const currentCat = catFilter.value;
+                catFilter.innerHTML = `<option value="all">Categoría: Todas</option>` +
+                    categories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+                if ([...catFilter.options].some(opt => opt.value === currentCat)) {
+                    catFilter.value = currentCat;
+                }
+            }
+
+            // Actualizar selector de estancia en Inventario
+            const roomFilter = document.getElementById('inventoryRoomFilter');
+            if (roomFilter) {
+                const currentRoom = roomFilter.value;
+                roomFilter.innerHTML = `<option value="all">Estancia: Todas</option>` +
+                    rooms.map(r => `<option value="${escapeHTML(r)}">${escapeHTML(r)}</option>`).join('');
+                if ([...roomFilter.options].some(opt => opt.value === currentRoom)) {
+                    roomFilter.value = currentRoom;
+                }
+            }
+        }
+
+        /**
+         * GESTIÓN DE PERFILES Y MONOGRAMAS TIPOGRÁFICOS
+         */
+        function getMonogram(name) {
+            const clean = String(name || '').trim();
+            if (!clean) return '--';
+            const parts = clean.split(/\s+/).filter(Boolean);
+            if (parts.length === 1) {
+                return parts[0].slice(0, 2).toUpperCase();
+            }
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function renderColorPalette() {
+            const container = document.getElementById('profileColorPalette');
+            const hiddenInput = document.getElementById('profileColor');
+            if (!container || !hiddenInput) return;
+
+            const selectedColor = hiddenInput.value || PROFILE_COLORS[0];
+            container.innerHTML = PROFILE_COLORS.map(color => {
+                const isSelected = color.toLowerCase() === selectedColor.toLowerCase();
+                return `
+                    <button type="button"
+                        onclick="selectProfileColor('${color}')"
+                        aria-label="Seleccionar color ${color}"
+                        class="w-6 h-6 rounded-full transition-transform ${isSelected ? 'ring-2 ring-offset-2 ring-slate-900 dark:ring-white dark:ring-offset-slate-900 scale-110' : 'hover:scale-105'}"
+                        style="background-color: ${color};">
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectProfileColor(color) {
+            const hiddenInput = document.getElementById('profileColor');
+            if (hiddenInput) hiddenInput.value = color;
+            renderColorPalette();
+            updateMonogramPreview();
+        }
+
+        function updateMonogramPreview() {
+            const nameInput = document.getElementById('profileName');
+            const colorInput = document.getElementById('profileColor');
+            const preview = document.getElementById('monogramPreview');
+            if (!preview) return;
+
+            const nameVal = nameInput ? nameInput.value : '';
+            const colorVal = (colorInput && colorInput.value) || PROFILE_COLORS[0];
+            preview.textContent = getMonogram(nameVal);
+            preview.style.backgroundColor = colorVal;
+        }
+
+        function resetProfileForm() {
+            document.getElementById('profileId').value = '';
+            document.getElementById('profileName').value = '';
+            document.getElementById('profileRole').value = '';
+            document.getElementById('profileColor').value = PROFILE_COLORS[0];
+            document.getElementById('profileFormHeading').textContent = 'Nuevo Perfil';
+            document.getElementById('cancelProfileEditBtn').classList.add('hidden');
+            renderColorPalette();
+            updateMonogramPreview();
+        }
+
+        function startEditProfile(profileId) {
+            const profile = state.profiles.find(p => p.id === profileId);
+            if (!profile) return;
+
+            document.getElementById('profileId').value = profile.id;
+            document.getElementById('profileName').value = profile.name || '';
+            document.getElementById('profileRole').value = profile.role || '';
+            document.getElementById('profileColor').value = profile.color || PROFILE_COLORS[0];
+            document.getElementById('profileFormHeading').textContent = 'Editar Perfil';
+            document.getElementById('cancelProfileEditBtn').classList.remove('hidden');
+            renderColorPalette();
+            updateMonogramPreview();
+        }
+
+        function handleSaveProfile(event) {
+            event.preventDefault();
+            const idInput = document.getElementById('profileId').value.trim();
+            const nameVal = document.getElementById('profileName').value.trim();
+            const roleVal = document.getElementById('profileRole').value.trim();
+            const colorVal = document.getElementById('profileColor').value || PROFILE_COLORS[0];
+
+            if (!nameVal) {
+                showToast('Introduce un nombre para el perfil', 'error');
+                return;
+            }
+
+            if (idInput) {
+                const idx = state.profiles.findIndex(p => p.id === idInput);
+                if (idx !== -1) {
+                    state.profiles[idx] = {
+                        ...state.profiles[idx],
+                        name: nameVal,
+                        role: roleVal,
+                        color: colorVal
+                    };
+                }
+            } else {
+                state.profiles.push({
+                    id: 'prof_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name: nameVal,
+                    role: roleVal,
+                    color: colorVal,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            saveState(true, idInput ? 'Perfil actualizado' : 'Perfil creado');
+            resetProfileForm();
+            refreshUI();
+        }
+
+        function deleteProfile(profileId) {
+            const profile = state.profiles.find(p => p.id === profileId);
+            if (!profile) return;
+
+            openConfirmDialog(
+                'Eliminar perfil',
+                `Se eliminará el perfil "${profile.name}" y se desvinculará de las tareas y registros asociados. ¿Deseas continuar?`,
+                () => {
+                    state.profiles = state.profiles.filter(p => p.id !== profileId);
+                    state.tasks.forEach(t => {
+                        if (Array.isArray(t.assignees)) {
+                            t.assignees = t.assignees.filter(id => id !== profileId);
+                        }
+                    });
+                    state.inventory.forEach(item => {
+                        if (item.savedBy === profileId) item.savedBy = '';
+                    });
+                    state.acquisitions.forEach(acq => {
+                        if (acq.requestedBy === profileId) acq.requestedBy = '';
+                    });
+
+                    const taskFilter = document.getElementById('taskProfileFilter');
+                    if (taskFilter && taskFilter.value === profileId) {
+                        taskFilter.value = 'all';
+                    }
+
+                    saveState(true, 'Perfil eliminado');
+                    refreshUI();
+                }
+            );
+        }
+
+        function renderHeaderProfilesBar() {
+            const bar = document.getElementById('headerProfilesBar');
+            const filterSelect = document.getElementById('taskProfileFilter');
+            const activeFilter = filterSelect ? filterSelect.value : 'all';
+
+            if (!bar) return;
+            if (!state.profiles.length) {
+                bar.innerHTML = '';
+                return;
+            }
+
+            const allBtnClass = activeFilter === 'all'
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+
+            const pills = state.profiles.map(p => {
+                const isSelected = activeFilter === p.id;
+                const ringClass = isSelected ? 'ring-2 ring-offset-1 ring-slate-900 dark:ring-white dark:ring-offset-slate-900' : 'opacity-85 hover:opacity-100';
+                return `
+                    <button type="button"
+                        onclick="quickFilterByProfile('${p.id}')"
+                        title="${escapeHTML(p.name)}${p.role ? ' · ' + escapeHTML(p.role) : ''}"
+                        class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white tracking-wider transition ${ringClass}"
+                        style="background-color: ${escapeHTML(p.color || '#0f172a')};">
+                        ${escapeHTML(getMonogram(p.name))}
+                    </button>
+                `;
+            }).join('');
+
+            bar.innerHTML = `
+                <button type="button" onclick="quickFilterByProfile('all')" class="px-2 py-1 rounded-md text-[11px] font-semibold transition ${allBtnClass}">
+                    Todos
+                </button>
+                <div class="flex items-center gap-1">${pills}</div>
+            `;
+        }
+
+        function quickFilterByProfile(profileId) {
+            const select = document.getElementById('taskProfileFilter');
+            if (select) {
+                select.value = profileId;
+            }
+            if (activeTab !== 'tasks') {
+                switchTab('tasks');
+            } else {
+                renderHeaderProfilesBar();
+                renderTasks();
+            }
+        }
+
+        function populateProfileSelectors() {
+            const taskFilter = document.getElementById('taskProfileFilter');
+            if (taskFilter) {
+                const prevVal = taskFilter.value;
+                taskFilter.innerHTML = `<option value="all">Responsable: Todos</option>` +
+                    state.profiles.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
+                if ([...taskFilter.options].some(o => o.value === prevVal)) {
+                    taskFilter.value = prevVal;
+                }
+            }
+
+            const invSavedBy = document.getElementById('invSavedBy');
+            if (invSavedBy) {
+                const prevInv = invSavedBy.value;
+                invSavedBy.innerHTML = `<option value="">Sin especificar</option>` +
+                    state.profiles.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
+                if ([...invSavedBy.options].some(o => o.value === prevInv)) {
+                    invSavedBy.value = prevInv;
+                }
+            }
+
+            const acqReqBy = document.getElementById('acqRequestedBy');
+            if (acqReqBy) {
+                const prevAcq = acqReqBy.value;
+                acqReqBy.innerHTML = `<option value="">Sin asignar</option>` +
+                    state.profiles.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
+                if ([...acqReqBy.options].some(o => o.value === prevAcq)) {
+                    acqReqBy.value = prevAcq;
+                }
+            }
+
+            // Lista de perfiles dentro del modal de gestión de perfiles
+            const profilesList = document.getElementById('profilesListContainer');
+            if (profilesList) {
+                if (!state.profiles.length) {
+                    profilesList.innerHTML = `
+                        <div class="text-center py-6 px-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">
+                            No hay perfiles registrados todavía. Crea el primero en el formulario superior.
+                        </div>
+                    `;
+                } else {
+                    profilesList.innerHTML = state.profiles.map(p => `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" style="background-color: ${escapeHTML(p.color || '#0f172a')};">
+                                    ${escapeHTML(getMonogram(p.name))}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate">${escapeHTML(p.name)}</div>
+                                    ${p.role ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHTML(p.role)}</div>` : ''}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="startEditProfile('${p.id}')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                    Editar
+                                </button>
+                                <button type="button" onclick="deleteProfile('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/60 text-[11px] font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 transition">
+                                    Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function renderTaskProfileCheckboxes(selectedIds = []) {
+            const container = document.getElementById('taskProfilesCheckboxes');
+            if (!container) return;
+
+            if (!state.profiles.length) {
+                container.innerHTML = `
+                    <div class="w-full p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                        <span>Sin perfiles creados. Puedes guardar la tarea o crear un perfil ahora.</span>
+                        <button type="button" onclick="closeModal('taskModal'); openModal('profilesModal');" class="font-semibold text-slate-900 dark:text-white underline shrink-0">Crear perfil</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.profiles.map(p => {
+                const checked = selectedIds.includes(p.id) ? 'checked' : '';
+                return `
+                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer select-none hover:border-slate-400 dark:hover:border-slate-500 transition">
+                        <input type="checkbox" name="taskAssignee" value="${escapeHTML(p.id)}" ${checked} class="rounded border-slate-300 text-slate-900 focus:ring-slate-900">
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-white" style="background-color: ${escapeHTML(p.color || '#0f172a')};">${escapeHTML(getMonogram(p.name))}</span>
+                        <span>${escapeHTML(p.name)}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        /**
+         * MÓDULO 1: TAREAS DEL HOGAR
+         */
+        function setTaskStatusFilter(status) {
+            taskStatusFilter = status;
+            renderTasks();
+        }
+
+        function updateTaskStatusButtons() {
+            ['pending', 'completed', 'all'].forEach(st => {
+                const btn = document.getElementById(`filter-task-${st}`);
+                if (!btn) return;
+                if (st === taskStatusFilter) {
+                    btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-xs');
+                    btn.classList.remove('text-slate-500', 'dark:text-slate-400');
+                } else {
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-xs');
+                    btn.classList.add('text-slate-500', 'dark:text-slate-400');
+                }
+            });
+        }
+
+        function openTaskModal(taskId = null) {
+            document.getElementById('taskId').value = '';
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskPriority').value = 'media';
+            document.getElementById('taskFrequency').value = 'unica';
+            document.getElementById('taskDueDate').value = '';
+            document.getElementById('taskDescription').value = '';
+
+            if (taskId) {
+                const task = state.tasks.find(t => t.id === taskId);
+                if (!task) return;
+                document.getElementById('taskModalHeading').textContent = 'Editar Tarea';
+                document.getElementById('taskId').value = task.id;
+                document.getElementById('taskTitle').value = task.title || '';
+                document.getElementById('taskPriority').value = task.priority || 'media';
+                document.getElementById('taskFrequency').value = task.frequency || 'unica';
+                document.getElementById('taskDueDate').value = task.dueDate || '';
+                document.getElementById('taskDescription').value = task.description || '';
+                renderTaskProfileCheckboxes(Array.isArray(task.assignees) ? task.assignees : []);
+            } else {
+                document.getElementById('taskModalHeading').textContent = 'Nueva Tarea';
+                renderTaskProfileCheckboxes([]);
+            }
+
+            openModal('taskModal');
+        }
+
+        function handleSaveTask(event) {
+            event.preventDefault();
+            const idVal = document.getElementById('taskId').value.trim();
+            const titleVal = document.getElementById('taskTitle').value.trim();
+            const priorityVal = document.getElementById('taskPriority').value;
+            const frequencyVal = document.getElementById('taskFrequency').value;
+            const dueDateVal = document.getElementById('taskDueDate').value;
+            const descriptionVal = document.getElementById('taskDescription').value.trim();
+            const assignees = [...document.querySelectorAll('input[name="taskAssignee"]:checked')].map(el => el.value);
+
+            if (!titleVal) {
+                showToast('El título de la tarea es obligatorio', 'error');
+                return;
+            }
+
+            if (idVal) {
+                const idx = state.tasks.findIndex(t => t.id === idVal);
+                if (idx !== -1) {
+                    state.tasks[idx] = {
+                        ...state.tasks[idx],
+                        title: titleVal,
+                        assignees,
+                        priority: priorityVal,
+                        frequency: frequencyVal,
+                        dueDate: dueDateVal,
+                        description: descriptionVal
+                    };
+                }
+            } else {
+                state.tasks.unshift({
+                    id: 'task_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    title: titleVal,
+                    assignees,
+                    priority: priorityVal,
+                    frequency: frequencyVal,
+                    dueDate: dueDateVal,
+                    description: descriptionVal,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            saveState(true, idVal ? 'Tarea actualizada' : 'Tarea registrada');
+            closeModal('taskModal');
+            refreshUI();
+        }
+
+        function toggleTaskCompleted(taskId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            task.completed = !task.completed;
+            saveState(true, task.completed ? 'Tarea marcada como completada' : 'Tarea reactivada');
+            refreshUI();
+        }
+
+        function deleteTask(taskId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            openConfirmDialog(
+                'Eliminar tarea',
+                `¿Deseas eliminar permanentemente la tarea "${task.title}"?`,
+                () => {
+                    state.tasks = state.tasks.filter(t => t.id !== taskId);
+                    saveState(true, 'Tarea eliminada');
+                    refreshUI();
+                }
+            );
+        }
+
+        function getPriorityBadge(priority) {
+            const map = {
+                urgente: { label: 'Urgente', cls: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70' },
+                alta: { label: 'Alta', cls: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70' },
+                media: { label: 'Media', cls: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/70' },
+                baja: { label: 'Baja', cls: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700' }
+            };
+            const item = map[priority] || map.media;
+            return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${item.cls}">${item.label}</span>`;
+        }
+
+        function getFrequencyLabel(freq) {
+            const map = {
+                unica: 'Puntual',
+                diaria: 'Diaria',
+                semanal: 'Semanal',
+                mensual: 'Mensual'
+            };
+            return map[freq] || 'Puntual';
+        }
+
+        function renderTasks() {
+            updateTaskStatusButtons();
+            renderHeaderProfilesBar();
+
+            const container = document.getElementById('tasksContainer');
+            if (!container) return;
+
+            const profileFilter = document.getElementById('taskProfileFilter')?.value || 'all';
+            const priorityFilter = document.getElementById('taskPriorityFilter')?.value || 'all';
+            const frequencyFilter = document.getElementById('taskFrequencyFilter')?.value || 'all';
+
+            const filtered = state.tasks.filter(task => {
+                if (taskStatusFilter === 'pending' && task.completed) return false;
+                if (taskStatusFilter === 'completed' && !task.completed) return false;
+                if (profileFilter !== 'all' && !(Array.isArray(task.assignees) && task.assignees.includes(profileFilter))) return false;
+                if (priorityFilter !== 'all' && task.priority !== priorityFilter) return false;
+                if (frequencyFilter !== 'all' && task.frequency !== frequencyFilter) return false;
+                return true;
+            });
+
+            if (!filtered.length) {
+                const isEmptyTotal = state.tasks.length === 0;
+                container.className = 'grid grid-cols-1';
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-[#111318] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center mx-auto">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+                        </div>
+                        <div class="text-sm font-bold text-slate-900 dark:text-white">${isEmptyTotal ? 'Sin tareas registradas' : 'Ninguna tarea coincide con los filtros'}</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                            ${isEmptyTotal ? 'Crea tu primera tarea del hogar para organizar responsabilidades y fechas límite.' : 'Ajusta los filtros de estado, responsable, prioridad o frecuencia para ver más resultados.'}
+                        </p>
+                        ${isEmptyTotal ? `<button type="button" onclick="openTaskModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold">Crear primera tarea</button>` : ''}
+                    </div>
+                `;
+                return;
+            }
+
+            container.className = 'grid grid-cols-1 md:grid-cols-2 gap-3.5';
+            container.innerHTML = filtered.map(task => {
+                const assignedProfiles = (Array.isArray(task.assignees) ? task.assignees : [])
+                    .map(pid => state.profiles.find(p => p.id === pid))
+                    .filter(Boolean);
+
+                const avatarsHtml = assignedProfiles.length
+                    ? assignedProfiles.map(p => `
+                        <span title="${escapeHTML(p.name)}" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-200">
+                            <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold text-white" style="background-color: ${escapeHTML(p.color || '#0f172a')};">${escapeHTML(getMonogram(p.name))}</span>
+                            <span>${escapeHTML(p.name)}</span>
+                        </span>
+                    `).join('')
+                    : `<span class="text-[11px] text-slate-400">Sin responsable</span>`;
+
+                return `
+                    <div class="bg-white dark:bg-[#111318] rounded-xl border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between gap-3 transition hover:border-slate-300 dark:hover:border-slate-700 ${task.completed ? 'opacity-65' : ''}">
+                        <div class="flex items-start gap-3">
+                            <button type="button" onclick="toggleTaskCompleted('${task.id}')" aria-label="${task.completed ? 'Marcar como pendiente' : 'Marcar como completada'}" class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
+                                task.completed
+                                    ? 'bg-emerald-600 border-emerald-600 text-white'
+                                    : 'border-slate-300 dark:border-slate-600 hover:border-slate-500'
+                            }">
+                                ${task.completed ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+                            </button>
+
+                            <div class="min-w-0 flex-1 space-y-1.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-sm font-semibold text-slate-900 dark:text-white leading-snug ${task.completed ? 'line-through text-slate-400 dark:text-slate-500' : ''}">
+                                        ${escapeHTML(task.title)}
+                                    </h3>
+                                    <div class="flex items-center gap-1 shrink-0">
+                                        <button type="button" onclick="openTaskModal('${task.id}')" title="Editar tarea" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                        </button>
+                                        <button type="button" onclick="deleteTask('${task.id}')" title="Eliminar tarea" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                ${task.description ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${escapeHTML(task.description)}</p>` : ''}
+
+                                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                    ${getPriorityBadge(task.priority)}
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                        ${escapeHTML(getFrequencyLabel(task.frequency))}
+                                    </span>
+                                    ${task.dueDate ? `
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                            <span>${escapeHTML(formatDateDisplay(task.dueDate))}</span>
+                                        </span>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-1.5">
+                            ${avatarsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * MÓDULO 2: UBICACIONES E INVENTARIO
+         */
+        function openInventoryModal(invId = null) {
+            document.getElementById('invId').value = '';
+            document.getElementById('invName').value = '';
+            document.getElementById('invRoom').value = '';
+            document.getElementById('invSpot').value = '';
+            document.getElementById('invSavedBy').value = '';
+            document.getElementById('invTagsNotes').value = '';
+
+            if (invId) {
+                const item = state.inventory.find(i => i.id === invId);
+                if (!item) return;
+                document.getElementById('inventoryModalHeading').textContent = 'Editar Ubicación';
+                document.getElementById('invId').value = item.id;
+                document.getElementById('invName').value = item.name || '';
+                document.getElementById('invRoom').value = item.room || '';
+                document.getElementById('invSpot').value = item.spot || '';
+                document.getElementById('invSavedBy').value = item.savedBy || '';
+                document.getElementById('invTagsNotes').value = item.notes || '';
+            } else {
+                document.getElementById('inventoryModalHeading').textContent = 'Registrar Ubicación';
+            }
+
+            openModal('inventoryModal');
+        }
+
+        function handleSaveInventory(event) {
+            event.preventDefault();
+            const idVal = document.getElementById('invId').value.trim();
+            const nameVal = document.getElementById('invName').value.trim();
+            const roomVal = document.getElementById('invRoom').value.trim();
+            const spotVal = document.getElementById('invSpot').value.trim();
+            const savedByVal = document.getElementById('invSavedBy').value;
+            const notesVal = document.getElementById('invTagsNotes').value.trim();
+
+            if (!nameVal || !roomVal || !spotVal) {
+                showToast('Completa el nombre, la estancia y la ubicación exacta', 'error');
+                return;
+            }
+
+            if (idVal) {
+                const idx = state.inventory.findIndex(i => i.id === idVal);
+                if (idx !== -1) {
+                    state.inventory[idx] = {
+                        ...state.inventory[idx],
+                        name: nameVal,
+                        room: roomVal,
+                        spot: spotVal,
+                        savedBy: savedByVal,
+                        notes: notesVal
+                    };
+                }
+            } else {
+                state.inventory.unshift({
+                    id: 'inv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name: nameVal,
+                    room: roomVal,
+                    spot: spotVal,
+                    savedBy: savedByVal,
+                    notes: notesVal,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            saveState(true, idVal ? 'Ubicación actualizada' : 'Artículo registrado en inventario');
+            closeModal('inventoryModal');
+            refreshUI();
+        }
+
+        function deleteInventoryItem(invId) {
+            const item = state.inventory.find(i => i.id === invId);
+            if (!item) return;
+            openConfirmDialog(
+                'Eliminar registro de inventario',
+                `¿Deseas eliminar "${item.name}" de las ubicaciones registradas?`,
+                () => {
+                    state.inventory = state.inventory.filter(i => i.id !== invId);
+                    saveState(true, 'Registro eliminado');
+                    refreshUI();
+                }
+            );
+        }
+
+        function clearInventorySearch() {
+            const input = document.getElementById('inventorySearchInput');
+            if (input) input.value = '';
+            renderInventory();
+        }
+
+        function renderInventory() {
+            const container = document.getElementById('inventoryContainer');
+            const searchInput = document.getElementById('inventorySearchInput');
+            const clearBtn = document.getElementById('clearInventorySearchBtn');
+            const roomFilter = document.getElementById('inventoryRoomFilter')?.value || 'all';
+
+            if (!container) return;
+
+            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', !query);
+            }
+
+            const filtered = state.inventory.filter(item => {
+                if (roomFilter !== 'all' && (item.room || '') !== roomFilter) return false;
+                if (!query) return true;
+                const haystack = `${item.name || ''} ${item.room || ''} ${item.spot || ''} ${item.notes || ''}`.toLowerCase();
+                return haystack.includes(query);
+            });
+
+            if (!filtered.length) {
+                const isEmptyTotal = state.inventory.length === 0;
+                container.className = 'grid grid-cols-1';
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-[#111318] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center mx-auto">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                        </div>
+                        <div class="text-sm font-bold text-slate-900 dark:text-white">${isEmptyTotal ? 'Sin artículos catalogados' : 'No se encontraron ubicaciones'}</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                            ${isEmptyTotal ? 'Registra dónde se guarda cada objeto, herramienta o documento para localizarlo al instante.' : 'Prueba con otro término de búsqueda o selecciona otra estancia.'}
+                        </p>
+                        ${isEmptyTotal ? `<button type="button" onclick="openInventoryModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold">Registrar primer artículo</button>` : ''}
+                    </div>
+                `;
+                return;
+            }
+
+            container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+            container.innerHTML = filtered.map(item => {
+                const owner = state.profiles.find(p => p.id === item.savedBy);
+                return `
+                    <div class="bg-white dark:bg-[#111318] rounded-xl border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between gap-3 transition hover:border-slate-300 dark:hover:border-slate-700">
+                        <div class="space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                    ${escapeHTML(item.room)}
+                                </span>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button type="button" onclick="openInventoryModal('${item.id}')" title="Editar ubicación" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                    </button>
+                                    <button type="button" onclick="deleteInventoryItem('${item.id}')" title="Eliminar registro" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${escapeHTML(item.name)}</h3>
+
+                            <div class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
+                                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <span>${escapeHTML(item.spot)}</span>
+                            </div>
+
+                            ${item.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-0.5">${escapeHTML(item.notes)}</p>` : ''}
+                        </div>
+
+                        <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                            ${owner ? `
+                                <span class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-medium">
+                                    <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold text-white" style="background-color: ${escapeHTML(owner.color || '#0f172a')};">${escapeHTML(getMonogram(owner.name))}</span>
+                                    <span>${escapeHTML(owner.name)}</span>
+                                </span>
+                            ` : `<span>Sin responsable asignado</span>`}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * MÓDULO 3: ADQUISICIONES Y COMPRAS UNIVERSALES
+         */
+        function handleQuickAcquisition(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('quickAcqName');
+            const qtyInput = document.getElementById('quickAcqQty');
+            const storeInput = document.getElementById('quickAcqStore');
+            const catInput = document.getElementById('quickAcqCategory');
+
+            const nameVal = nameInput.value.trim();
+            if (!nameVal) {
+                showToast('Indica el nombre del artículo o encargo', 'error');
+                return;
+            }
+
+            state.acquisitions.unshift({
+                id: 'acq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name: nameVal,
+                quantity: qtyInput.value.trim(),
+                store: storeInput.value.trim(),
+                category: catInput.value.trim(),
+                priority: 'normal',
+                requestedBy: '',
+                notes: '',
+                acquired: false,
+                createdAt: new Date().toISOString()
+            });
+
+            nameInput.value = '';
+            qtyInput.value = '';
+            saveState(true, 'Adquisición añadida');
+            refreshUI();
+            nameInput.focus();
+        }
+
+        function openAcquisitionModal(acqId = null) {
+            document.getElementById('acqId').value = '';
+            document.getElementById('acqName').value = '';
+            document.getElementById('acqQty').value = '';
+            document.getElementById('acqPriority').value = 'normal';
+            document.getElementById('acqStore').value = '';
+            document.getElementById('acqCategory').value = '';
+            document.getElementById('acqRequestedBy').value = '';
+            document.getElementById('acqNotes').value = '';
+
+            if (acqId) {
+                const acq = state.acquisitions.find(a => a.id === acqId);
+                if (!acq) return;
+                document.getElementById('acquisitionModalHeading').textContent = 'Editar Adquisición';
+                document.getElementById('acqId').value = acq.id;
+                document.getElementById('acqName').value = acq.name || '';
+                document.getElementById('acqQty').value = acq.quantity || '';
+                document.getElementById('acqPriority').value = acq.priority || 'normal';
+                document.getElementById('acqStore').value = acq.store || '';
+                document.getElementById('acqCategory').value = acq.category || '';
+                document.getElementById('acqRequestedBy').value = acq.requestedBy || '';
+                document.getElementById('acqNotes').value = acq.notes || '';
+            } else {
+                document.getElementById('acquisitionModalHeading').textContent = 'Nueva Adquisición';
+            }
+
+            openModal('acquisitionModal');
+        }
+
+        function handleSaveAcquisitionModal(event) {
+            event.preventDefault();
+            const idVal = document.getElementById('acqId').value.trim();
+            const nameVal = document.getElementById('acqName').value.trim();
+            const qtyVal = document.getElementById('acqQty').value.trim();
+            const priorityVal = document.getElementById('acqPriority').value;
+            const storeVal = document.getElementById('acqStore').value.trim();
+            const categoryVal = document.getElementById('acqCategory').value.trim();
+            const requestedByVal = document.getElementById('acqRequestedBy').value;
+            const notesVal = document.getElementById('acqNotes').value.trim();
+
+            if (!nameVal) {
+                showToast('El nombre del artículo es obligatorio', 'error');
+                return;
+            }
+
+            if (idVal) {
+                const idx = state.acquisitions.findIndex(a => a.id === idVal);
+                if (idx !== -1) {
+                    state.acquisitions[idx] = {
+                        ...state.acquisitions[idx],
+                        name: nameVal,
+                        quantity: qtyVal,
+                        priority: priorityVal,
+                        store: storeVal,
+                        category: categoryVal,
+                        requestedBy: requestedByVal,
+                        notes: notesVal
+                    };
+                }
+            } else {
+                state.acquisitions.unshift({
+                    id: 'acq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name: nameVal,
+                    quantity: qtyVal,
+                    priority: priorityVal,
+                    store: storeVal,
+                    category: categoryVal,
+                    requestedBy: requestedByVal,
+                    notes: notesVal,
+                    acquired: false,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            saveState(true, idVal ? 'Adquisición actualizada' : 'Adquisición guardada');
+            closeModal('acquisitionModal');
+            refreshUI();
+        }
+
+        function toggleAcquisitionStatus(acqId) {
+            const acq = state.acquisitions.find(a => a.id === acqId);
+            if (!acq) return;
+            acq.acquired = !acq.acquired;
+            saveState(true, acq.acquired ? 'Marcado como adquirido' : 'Marcado como pendiente');
+            refreshUI();
+        }
+
+        function deleteAcquisition(acqId) {
+            const acq = state.acquisitions.find(a => a.id === acqId);
+            if (!acq) return;
+            openConfirmDialog(
+                'Eliminar adquisición',
+                `¿Deseas eliminar "${acq.name}" del listado?`,
+                () => {
+                    state.acquisitions = state.acquisitions.filter(a => a.id !== acqId);
+                    saveState(true, 'Adquisición eliminada');
+                    refreshUI();
+                }
+            );
+        }
+
+        function clearAcquiredItems() {
+            const acquiredCount = state.acquisitions.filter(a => a.acquired).length;
+            if (!acquiredCount) return;
+
+            openConfirmDialog(
+                'Archivar artículos adquiridos',
+                `Se eliminarán ${acquiredCount} artículo(s) ya marcado(s) como adquirido(s). ¿Deseas continuar?`,
+                () => {
+                    state.acquisitions = state.acquisitions.filter(a => !a.acquired);
+                    saveState(true, 'Artículos adquiridos archivados');
+                    refreshUI();
+                }
+            );
+        }
+
+        function renderAcquisitions() {
+            const container = document.getElementById('acquisitionsContainer');
+            const clearBtn = document.getElementById('clearAcquiredBtn');
+            const summaryEl = document.getElementById('acqSummaryMetrics');
+
+            if (!container) return;
+
+            const acquiredCount = state.acquisitions.filter(a => a.acquired).length;
+            const pendingCount = state.acquisitions.length - acquiredCount;
+
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', acquiredCount === 0);
+            }
+
+            if (summaryEl) {
+                summaryEl.textContent = `${pendingCount} pendiente(s) · ${acquiredCount} adquirido(s)`;
+            }
+
+            const storeFilter = document.getElementById('acqStoreFilter')?.value || 'all';
+            const categoryFilter = document.getElementById('acqCategoryFilter')?.value || 'all';
+            const statusFilter = document.getElementById('acqStatusFilter')?.value || 'all';
+
+            const filtered = state.acquisitions
+                .filter(item => {
+                    if (storeFilter !== 'all' && (item.store || '') !== storeFilter) return false;
+                    if (categoryFilter !== 'all' && (item.category || '') !== categoryFilter) return false;
+                    if (statusFilter === 'pending' && item.acquired) return false;
+                    if (statusFilter === 'acquired' && !item.acquired) return false;
+                    return true;
+                })
+                .sort((a, b) => Number(Boolean(a.acquired)) - Number(Boolean(b.acquired)));
+
+            if (!filtered.length) {
+                const isEmptyTotal = state.acquisitions.length === 0;
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-[#111318] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center mx-auto">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        </div>
+                        <div class="text-sm font-bold text-slate-900 dark:text-white">${isEmptyTotal ? 'Sin adquisiciones registradas' : 'Ningún artículo coincide con los filtros'}</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                            ${isEmptyTotal ? 'Utiliza el formulario rápido superior para añadir cualquier compra, suministro o encargo.' : 'Cambia los filtros de comercio, categoría o estado para consultar otros registros.'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const requester = state.profiles.find(p => p.id === item.requestedBy);
+                const priorityBadge = item.priority === 'alta'
+                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70">Prioritaria</span>`
+                    : item.priority === 'baja'
+                        ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">Opcional</span>`
+                        : '';
+
+                return `
+                    <div class="bg-white dark:bg-[#111318] rounded-xl border border-slate-200/80 dark:border-slate-800 px-4 py-3 flex items-start sm:items-center justify-between gap-3 transition hover:border-slate-300 dark:hover:border-slate-700 ${item.acquired ? 'opacity-60' : ''}">
+                        <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                            <button type="button" onclick="toggleAcquisitionStatus('${item.id}')" aria-label="${item.acquired ? 'Marcar como pendiente' : 'Marcar como adquirido'}" class="mt-0.5 sm:mt-0 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
+                                item.acquired
+                                    ? 'bg-emerald-600 border-emerald-600 text-white'
+                                    : 'border-slate-300 dark:border-slate-600 hover:border-slate-500'
+                            }">
+                                ${item.acquired ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+                            </button>
+
+                            <div class="min-w-0 flex-1 space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white ${item.acquired ? 'line-through text-slate-400 dark:text-slate-500' : ''}">
+                                        ${escapeHTML(item.name)}
+                                    </span>
+                                    ${item.quantity ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">${escapeHTML(item.quantity)}</span>` : ''}
+                                    ${priorityBadge}
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                                    ${item.store ? `<span>Comercio: <strong class="font-medium text-slate-700 dark:text-slate-300">${escapeHTML(item.store)}</strong></span>` : ''}
+                                    ${item.category ? `<span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHTML(item.category)}</span>` : ''}
+                                    ${requester ? `
+                                        <span class="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300">
+                                            <span class="w-3.5 h-3.5 rounded-full inline-flex items-center justify-center text-[7px] font-bold text-white" style="background-color: ${escapeHTML(requester.color || '#0f172a')};">${escapeHTML(getMonogram(requester.name))}</span>
+                                            <span>${escapeHTML(requester.name)}</span>
+                                        </span>
+                                    ` : ''}
+                                    ${item.notes ? `<span class="truncate max-w-xs">${escapeHTML(item.notes)}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="openAcquisitionModal('${item.id}')" title="Editar adquisición" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            </button>
+                            <button type="button" onclick="deleteAcquisition('${item.id}')" title="Eliminar adquisición" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * EXPORTACIÓN Y COPIA AL PORTAPAPELES EN FORMATO JSON
+         */
+        function buildBackupPayload() {
+            return JSON.stringify({
+                system: 'DomusHub',
+                schemaVersion: 1,
+                exportedAt: new Date().toISOString(),
+                data: state
+            }, null, 2);
+        }
+
+        function exportDatabaseJSON() {
+            const payload = buildBackupPayload();
+            const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const stamp = new Date().toISOString().slice(0, 10);
+            link.href = url;
+            link.download = `domushub-backup-${stamp}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Archivo .JSON descargado correctamente', 'success');
+        }
+
+        function copyDatabaseJSON() {
+            const payload = buildBackupPayload();
+            const textArea = document.createElement('textarea');
+            textArea.value = payload;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('JSON copiado al portapapeles', 'success');
+            } catch (_) {
+                showToast('No se pudo copiar el JSON', 'error');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function importDatabaseJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    const incoming = parsed.data ? parsed.data : parsed;
+
+                    if (!incoming || typeof incoming !== 'object') {
+                        throw new Error('Estructura inválida');
+                    }
+
+                    openConfirmDialog(
+                        'Importar base de datos',
+                        'Se reemplazarán los registros actuales de este navegador por los del archivo seleccionado. ¿Deseas continuar?',
+                        () => {
+                            state = {
+                                profiles: Array.isArray(incoming.profiles) ? incoming.profiles : [],
+                                tasks: Array.isArray(incoming.tasks) ? incoming.tasks : [],
+                                inventory: Array.isArray(incoming.inventory) ? incoming.inventory : [],
+                                acquisitions: Array.isArray(incoming.acquisitions) ? incoming.acquisitions : []
+                            };
+                            saveState(true, 'Base de datos importada correctamente');
+                            refreshUI();
+                            closeModal('backupModal');
+                        }
+                    );
+                } catch (err) {
+                    showToast('El archivo seleccionado no es un JSON válido de DomusHub', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmSystemReset() {
+            openConfirmDialog(
+                'Restablecer sistema por completo',
+                'Esta operación eliminará permanentemente todos los perfiles, tareas, ubicaciones y adquisiciones guardados localmente.',
+                () => {
+                    state = createEmptyState();
+                    saveState(true, 'Sistema restablecido en blanco');
+                    refreshUI();
+                    closeModal('backupModal');
+                }
+            );
+        }
+
+        /**
+         * UTILIDADES DE INTERFAZ Y SEGURIDAD
+         */
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openConfirmDialog(title, message, onConfirm) {
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalMessage').textContent = message;
+
+            const btn = document.getElementById('confirmModalActionBtn');
+            const freshBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(freshBtn, btn);
+
+            freshBtn.addEventListener('click', () => {
+                closeModal('confirmModal');
+                onConfirm();
+            });
+
+            openModal('confirmModal');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const isError = type === 'error';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-xs font-semibold border transition-all duration-200 translate-y-2 opacity-0 ${
+                isError
+                    ? 'bg-rose-600 text-white border-rose-500'
+                    : 'bg-slate-900 text-white border-slate-800 dark:bg-white dark:text-slate-900 dark:border-slate-200'
+            }`;
+
+            toast.innerHTML = isError
+                ? `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>${escapeHTML(message)}</span>`
+                : `<svg class="w-4 h-4 shrink-0 text-emerald-400 dark:text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>${escapeHTML(message)}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 220);
+            }, 2600);
+        }
+
+        function escapeHTML(value) {
+            if (value === null || value === undefined) return '';
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatDateDisplay(isoDate) {
+            if (!isoDate) return '';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        // Cierre de modales al hacer clic sobre el fondo
+        window.addEventListener('click', (e) => {
+            ['profilesModal', 'taskModal', 'inventoryModal', 'acquisitionModal', 'backupModal', 'serverModal', 'confirmModal'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (e.target === modal) closeModal(id);
+            });
+        });
+    </script>
+</body>
+</html>
